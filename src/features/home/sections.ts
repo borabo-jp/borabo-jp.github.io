@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { AboutSection } from './about/AboutSection'
 import { HeroSection } from './hero/HeroSection'
+import { CareerSection } from './career/CareerSection'
 import { ChaosSection } from './chaos/ChaosSection'
 import { ServicesSection } from './services/ServicesSection'
 import { WorkSection } from './work/WorkSection'
@@ -17,6 +18,7 @@ export const homeSectionList: HomeSection[] = [
   { id: 'hero', Component: HeroSection },
   { id: 'chaos', Component: ChaosSection },
   { id: 'work', Component: WorkSection },
+  { id: 'career', Component: CareerSection },
   { id: 'services', Component: ServicesSection },
   { id: 'about', Component: AboutSection },
   // Contact is the last section. /contact stays a page too.

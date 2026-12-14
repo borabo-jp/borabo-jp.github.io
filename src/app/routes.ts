@@ -1,5 +1,5 @@
 import type { Icon } from '@phosphor-icons/react'
-import { Briefcase, Envelope, FileText, House, ShieldCheck, Stack, User } from '@phosphor-icons/react'
+import { Briefcase, ClockCounterClockwise, Envelope, FileText, House, ShieldCheck, Stack, User } from '@phosphor-icons/react'
 import { workCount } from '@/content/work'
 import { site } from '@/content/site'
 
@@ -74,6 +74,18 @@ export const pages: PageRoute[] = [
     group: 'menu',
     badge: workCount,
     section: 'work',
+  },
+  {
+    kind: 'page',
+    id: 'career',
+    draft: true,
+    path: '/career',
+    label: 'Career',
+    title: `Career | ${SUFFIX}`,
+    description: 'Eight years inside BPO operations: workforce and operational reporting, built and then automated.',
+    icon: ClockCounterClockwise,
+    group: 'menu',
+    section: 'career',
   },
   {
     kind: 'page',

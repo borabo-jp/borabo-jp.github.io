@@ -19,7 +19,8 @@
     "postbuild": "node scripts/write-version.mjs",
     "check:content": "node scripts/check-content.mjs",
     "test:model": "node --test scripts/chaos-model.test.mts",
-    "check:chaos": "node scripts/check-chaos.mjs"
+    "check:chaos": "node scripts/check-chaos.mjs",
+    "check:career": "node scripts/check-career.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
