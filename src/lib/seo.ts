@@ -1,5 +1,5 @@
-import { certification, site } from '@/content/site'
-import type { Faq, ProductFilm, ProductTab, Quote, VideoTestimonial, WorkChapter } from '@/content/schema'
+import { employer, site } from '@/content/site'
+import type { Faq, WorkChapter } from '@/content/schema'
 
 /** Absolute URL for a site path or an already absolute link. */
 export function absoluteUrl(pathOrUrl: string): string {
@@ -84,73 +84,24 @@ function breadcrumbs(path: string, name: string) {
   }
 }
 
-function videoObject(v: { name: string; description: string; thumbnail: string; src: string; duration: string; published: string }) {
-  return {
-    '@type': 'VideoObject',
-    name: v.name,
-    description: v.description,
-    thumbnailUrl: absoluteUrl(v.thumbnail),
-    contentUrl: absoluteUrl(v.src),
-    uploadDate: v.published,
-    duration: isoDuration(v.duration),
-  }
-}
+type PersonLd = { description: string; skills: string[]; sameAs: string[] }
 
-type PersonLd = { description: string; skills: string[]; credential: { name: string; id: string; url?: string }; sameAs: string[]; companyUrl: string }
-
-/**
- * Home's About section: you as a Person (the `#person` node the other pages point at), with your
- * certification as a credential and the profiles that confirm who you are (content/site.ts).
- */
-export function personJsonLd({ description, skills, credential, sameAs, companyUrl }: PersonLd): string {
+/** Home's About section: you as a Person (the `#person` node the other pages point at). */
+export function personJsonLd({ description, skills, sameAs }: PersonLd): string {
   return serialize([
     {
       ...person(),
       description,
       image: absoluteUrl(site.avatar.src),
       address: { '@type': 'PostalAddress', addressCountry: site.countryCode },
-      worksFor: { '@type': 'Organization', name: site.brand, url: companyUrl },
+      worksFor: { '@type': 'Organization', name: employer },
       knowsAbout: skills,
-      hasCredential: {
-        '@type': 'EducationalOccupationalCredential',
-        name: credential.name,
-        credentialCategory: 'certification',
-        identifier: credential.id,
-        ...(certification.issuer ? { recognizedBy: { '@type': 'Organization', name: certification.issuer } } : {}),
-        ...(credential.url ? { url: credential.url } : {}),
-      },
       sameAs,
     },
   ])
 }
 
 const serialize = (graph: object[]) => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
-
-type ShowcaseLd = { path: string; name: string; description: string; url: string; rooms: ProductTab[]; film: ProductFilm; faq: Faq[] }
-
-/** Showcase page: the product as a SoftwareApplication, its film, the visible FAQ and the breadcrumb. */
-export function showcaseJsonLd({ path, name, description, url, rooms, film, faq }: ShowcaseLd): string {
-  return serialize([
-    {
-      '@type': 'SoftwareApplication',
-      name,
-      description,
-      url,
-      sameAs: [url],
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web browser',
-      featureList: rooms.map((r) => `${r.label}: ${r.body}`),
-      screenshot: rooms.map((r) => absoluteUrl(r.image.src)),
-      creator: person(),
-    },
-    videoObject({ name: film.name, description: film.description, thumbnail: film.poster.src, src: film.src, duration: film.duration, published: film.published }),
-    {
-      '@type': 'FAQPage',
-      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
-    },
-    breadcrumbs(path, name),
-  ])
-}
 
 type ContactLd = { path: string; title: string; description: string; faq: Faq[] }
 
@@ -173,41 +124,3 @@ export function contactJsonLd({ path, title, description, faq }: ContactLd): str
   ])
 }
 
-type ProofLd = { path: string; title: string; description: string; quotes: Quote[]; videos: VideoTestimonial[] }
-
-/**
- * Proof page: every community note as a Quotation and every clip as a VideoObject. Deliberately no
- * Review or AggregateRating: reviews a site publishes about itself are not eligible for stars.
- */
-export function proofJsonLd({ path, title, description, quotes, videos }: ProofLd): string {
-  return serialize([
-    {
-      '@type': 'WebPage',
-      '@id': absoluteUrl(path),
-      name: title,
-      description,
-      url: absoluteUrl(path),
-      about: person(),
-      hasPart: [
-        ...quotes.map((q) => ({
-          '@type': 'Quotation',
-          text: q.text,
-          creator: { '@type': 'Person', name: q.name },
-          dateCreated: isoDay(q.date),
-          about: { '@id': `${site.url}/#person` },
-        })),
-        ...videos.map((v) =>
-          videoObject({
-            name: v.label,
-            description: `A video testimonial from a client of ${site.name}.`,
-            thumbnail: v.poster,
-            src: v.src,
-            duration: v.duration,
-            published: v.published,
-          }),
-        ),
-      ],
-    },
-    breadcrumbs(path, 'Proof'),
-  ])
-}

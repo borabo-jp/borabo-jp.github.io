@@ -9,86 +9,68 @@ export type LegalDoc = {
   sections: LegalSection[]
 }
 
-/** What this site actually stores and loads. Keep in sync with src/lib/storage.ts and src/lib/analytics.ts. */
+/** What this site actually stores and loads. Keep in sync with src/lib/storage.ts. */
 export const privacyPolicy: LegalDoc = {
   title: 'Privacy Policy',
-  updated: 'January 1, 2026',
-  intro: `This policy covers ${site.url.replace('https://', '')}, the portfolio of ${site.name} trading as ${site.brand}. PLACEHOLDER - tell me what to put here: one line saying this page is a template and not legal advice, and that you have had it checked for where you operate.`,
+  updated: 'December 15, 2026',
+  intro: `This policy covers ${site.url.replace('https://', '')}, the portfolio site of ${site.name}. It is a plain description of what the site does, not legal advice.`,
   sections: [
     {
       heading: 'What this site collects',
       paragraphs: [
-        'PLACEHOLDER - tell me what to put here: what the site collects about visitors (the contact form only opens the visitor\'s own mail app and sends nothing to this site, unless you add a backend).',
-        'PLACEHOLDER - tell me what to put here: what happens to an email a visitor sends you, how long you keep it and how they can ask you to delete it.',
+        "Nothing. The site has no analytics, no tracking and no accounts. The contact form only opens your own email app with the message laid out; nothing is sent to or stored by this site.",
+        `If you email ${site.email}, I read your message and reply. I keep correspondence only as long as it is useful and delete it on request.`,
       ],
     },
     {
       heading: 'What your browser stores',
-      paragraphs: [
-        'PLACEHOLDER - tell me what to put here: what this site stores in the visitor\'s browser (the theme choice and whether the sidebar is collapsed, in localStorage, nothing else unless you add analytics).',
-      ],
-    },
-    {
-      heading: 'Analytics',
-      paragraphs: [
-        'PLACEHOLDER - tell me what to put here: whether analytics runs, which provider, and that it only loads after the visitor agrees (the consent notice is built in).',
-      ],
+      paragraphs: ['Your theme choice (light or dark) and whether the sidebar is collapsed are saved in your browser\'s local storage so the site remembers them. Nothing else is stored, and it never leaves your device.'],
     },
     {
       heading: 'Hosting',
-      paragraphs: [
-        'PLACEHOLDER - tell me what to put here: where the site is hosted and what the host logs (usually IP address, page requested and time).',
-      ],
+      paragraphs: ['The site is hosted on GitHub Pages. GitHub may log technical data such as IP address, page requested and time, under its own privacy statement.'],
     },
     {
       heading: 'Your rights',
-      paragraphs: [
-        `PLACEHOLDER - tell me what to put here: how a visitor asks what you hold about them or asks you to delete it, and the rights that apply where you operate. Contact: ${site.email}.`,
-      ],
+      paragraphs: [`To ask what I hold about you, or to have it deleted, write to ${site.email}.`],
     },
     {
       heading: 'Changes',
-      paragraphs: ['PLACEHOLDER - tell me what to put here: how you announce a change to this policy (for example, the date at the top changes).'],
+      paragraphs: ['If this policy changes, the date at the top changes.'],
     },
   ],
 }
 
 export const termsOfService: LegalDoc = {
   title: 'Terms of Service',
-  updated: 'January 1, 2026',
-  intro: `These terms cover your use of this portfolio site, run by ${site.name} trading as ${site.brand}. PLACEHOLDER - tell me what to put here: one line saying this page is a template and not legal advice, and that you have had it checked for where you operate.`,
+  updated: 'December 15, 2026',
+  intro: `These terms cover your use of this portfolio site, run by ${site.name}. They are a plain description, not legal advice.`,
   sections: [
     {
       heading: 'Using this site',
-      paragraphs: [
-        'PLACEHOLDER - tell me what to put here: what visitors may do on the site, and a note that the sample pages and demos use made-up names and details.',
-      ],
+      paragraphs: ['You may read and share the site freely. Case studies describe tools I built; client names and data are deliberately left out.'],
     },
     {
       heading: 'Working together',
-      paragraphs: [
-        'PLACEHOLDER - tell me what to put here: that nothing on the site is a binding offer and how client work starts (a call, a written proposal, a signed agreement).',
-      ],
+      paragraphs: ['Nothing on this site is a binding offer. Work starts after we agree scope in writing.'],
     },
     {
       heading: 'Intellectual property',
       paragraphs: [
-        'PLACEHOLDER - tell me what to put here: who owns the site design, copy and your own work, how third-party logos are used, and how client work is shown.',
+        'The copy, diagrams and my own work shown here belong to me. The site is built on the BrewedOps V2 portfolio template, used under its licence; see the notice in the footer.',
       ],
     },
     {
       heading: 'No warranties',
-      paragraphs: [
-        'PLACEHOLDER - tell me what to put here: that the site is provided as is, and what you do and do not promise about accuracy and availability.',
-      ],
+      paragraphs: ['The site is provided as is. I aim to keep it accurate and available but make no promise of either.'],
     },
     {
       heading: 'External links',
-      paragraphs: ['PLACEHOLDER - tell me what to put here: that links to other sites are for convenience and what you take no responsibility for.'],
+      paragraphs: ['Links to other sites are for convenience. I am not responsible for their content or practices.'],
     },
     {
       heading: 'Governing law',
-      paragraphs: ['PLACEHOLDER - tell me what to put here: which country or state\'s law governs these terms.'],
+      paragraphs: ['These terms are governed by the laws of the Republic of the Philippines.'],
     },
     {
       heading: 'Contact',

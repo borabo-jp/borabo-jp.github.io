@@ -1,26 +1,23 @@
 import type { Faq } from './schema'
 
-/** The questions people ask before they write. Pages pick the ones that answer their own objection. */
+/** The questions people ask before they write. */
 export const faqs = {
   whatYouBuild: {
     question: 'What do you actually build?',
-    answer: 'PLACEHOLDER - tell me what to put here: the kinds of work you take on and who it is usually for, in two sentences.',
+    answer:
+      'Internal tools and data systems that replace manual spreadsheet work: desktop and web apps, BigQuery reporting pipelines, Apps Script dashboards, and scheduled automation and alerts. I document and test what I build so a team can run it.',
   },
-  startSpeed: {
-    question: 'How fast can you start?',
-    answer: 'PLACEHOLDER - tell me what to put here: how soon you can begin small and large jobs, and the hours or time zones you overlap.',
+  hours: {
+    question: 'What hours do you work?',
+    answer: 'Flexible hours; I mostly work nights (Philippine time) to match US business hours.',
   },
-  needStack: {
-    question: 'Do I need a specific platform?',
-    answer: 'PLACEHOLDER - tell me what to put here: which tools you work in, and what you do when a client stack is a poor fit.',
+  tools: {
+    question: 'Which tools do you work in?',
+    answer: 'BigQuery, SQL, Python, TypeScript, Google Apps Script, VBA, Power BI, Looker Studio and Excel, plus AI-assisted development with Claude.',
   },
-  pricing: {
-    question: 'How much do you charge?',
-    answer: 'PLACEHOLDER - tell me what to put here: how you price (fixed, hourly, retainer), what comes before a quote, and what is included.',
-  },
-  afterWrite: {
-    question: 'What happens after I write?',
-    answer: 'PLACEHOLDER - tell me what to put here: how fast you reply and what the visitor gets back (a plan, a call, a straight no).',
+  getInTouch: {
+    question: 'How do I get in touch?',
+    answer: `Email ${'Jaypeeborabo81@gmail.com'}, or message me on Upwork or OnlineJobs.ph. The links are in the sidebar.`,
   },
 } satisfies Record<string, Faq>
 

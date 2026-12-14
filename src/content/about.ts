@@ -1,5 +1,5 @@
 import type { Image, ToolMark } from './schema'
-import { certification, externalLinks, site } from './site'
+import { site } from './site'
 import { tools } from './tools'
 
 /**
@@ -10,14 +10,10 @@ export const aboutSection = {
   eyebrow: 'About',
   titleThin: "Hi, I'm",
   titleBold: `${site.name}.`,
-  lede: 'PLACEHOLDER - tell me what to put here: one sentence on what you do and for whom.',
-  lead: 'PLACEHOLDER - tell me what to put here: your background.',
-  leadQuiet: 'PLACEHOLDER - tell me what to put here: what you do now.',
-  note: {
-    company: `${site.brand} is my company`,
-    product: { label: 'Your Product', href: externalLinks.showcase },
-    rest: 'PLACEHOLDER - tell me what to put here: one sentence on how the product relates to your company, or delete this note.',
-  },
+  lede: 'I turn messy data work into tested, scheduled systems that a team can run.',
+  lead: 'Eight years inside BPO operations, building and automating the reports a contact center runs on.',
+  leadQuiet: 'Now I build the internal apps, BigQuery pipelines and dashboards that replace them, and lead the work.',
+  note: 'I lead the data and automation function at AMS Management and train the people who run what I build.',
   picture: {
     src: '/images/profile/desk.webp',
     srcSet: '/images/profile/800/desk.webp 800w, /images/profile/desk.webp 1200w',
@@ -35,7 +31,7 @@ export const capabilities: { title: string; tools: ToolMark[] }[] = [
 ]
 
 export type AboutCredential = {
-  id: 'cert' | 'place' | 'community' | 'partner'
+  id: 'role' | 'place' | 'hours'
   title: string
   detail: string
   image?: Image
@@ -45,21 +41,7 @@ export type AboutCredential = {
 }
 
 export const credentials: AboutCredential[] = [
-  { id: 'cert', title: certification.title, detail: certification.detail, image: { ...certification.image!, alt: '' } },
-  { id: 'place', title: `Based ${site.timePlace}`, detail: 'Your time zone · Your hours' },
-  {
-    id: 'community',
-    title: 'Your Community',
-    detail: 'Your role',
-    href: '#',
-    image: { src: '/images/badges/64/community.webp', alt: '', width: 64, height: 64 },
-  },
-  {
-    id: 'partner',
-    title: 'Your Partner',
-    detail: 'Your role',
-    href: '#',
-    image: { src: '/images/badges/64/partner-light.webp', alt: '', width: 64, height: 64 },
-    imageDark: { src: '/images/badges/64/partner.webp', alt: '', width: 64, height: 64 },
-  },
+  { id: 'role', title: 'Data & Automations Lead', detail: 'AMS Management · Feb 2026 to now' },
+  { id: 'place', title: `Based ${site.timePlace}`, detail: 'Philippine time (GMT+8)' },
+  { id: 'hours', title: 'Flexible hours', detail: 'Mostly nights, to match US business hours' },
 ]
