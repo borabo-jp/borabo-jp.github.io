@@ -1,4 +1,4 @@
-// E2E check for the signal-flow background: loads on first input, draws, moves, sits behind content,
+// E2E check for the cell-field background: loads on first input, draws, moves, sits behind content,
 // converges behind the content column (open / collapsed / phone), follows the theme.
 // Usage: BASE=http://localhost:5190 node scripts/check-background.mjs   (screens -> scripts/out/)
 import { chromium } from 'playwright'
@@ -43,7 +43,7 @@ for (const c of [
   await page.goto(`${BASE}/`)
   await page.waitForTimeout(1500)
   // three.js waits for the first input or scroll (or 6s after load), so it stays out of the boot window.
-  check(!scripts.some((u) => /signal-flow/.test(u)), `${c.name}: three.js not loaded before any input`)
+  check(!scripts.some((u) => /cell-field/.test(u)), `${c.name}: three.js not loaded before any input`)
   if (c.collapse) await page.click('.sb-toggle')
   else if (c.mobile) await page.evaluate(() => window.scrollBy(0, 1))
   else await page.mouse.move(700, 400)
@@ -60,7 +60,7 @@ for (const c of [
     }
   })
   check(state.ready && state.fixed && state.behind && state.noPointer, `${c.name}: canvas ready, fixed, behind content, ignores the pointer`)
-  check(scripts.some((u) => /signal-flow/.test(u)), `${c.name}: three.js loaded as its own lazy chunk`)
+  check(scripts.some((u) => /cell-field/.test(u)), `${c.name}: three.js loaded as its own lazy chunk`)
   await page.screenshot({ path: shotPath(c.name) })
 
   const { a, b } = await bgFrames(page)

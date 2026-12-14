@@ -9,7 +9,7 @@ export const career = {
   title: 'Eight years inside BPO operations.',
   lede: 'The workforce and operational reporting a contact center runs on, built and then automated: from Excel macros and Access to pipelines and apps.',
   entries: [
-    { company: 'AMS Management', role: 'Data & Automations Lead', start: 'Feb 2026', end: 'Present', summary: 'Lead the data and automation function: internal apps, BigQuery pipelines, dashboards and scheduled automation, and train the people who run them.' },
+    { company: 'AMS Management', role: 'Data & Automations', start: 'Feb 2026', end: 'Present', summary: 'Lead the data and automation function: internal apps, BigQuery pipelines, dashboards and scheduled automation, and train the people who run them.' },
     { company: 'Intelegencia', role: 'Brand/Data Support Specialist', start: 'Mar 2025', end: 'Feb 2026', summary: 'Automated reports with Google Apps Script and macros, and managed data extraction for dashboards.' },
     { company: 'Alorica', role: 'Reporting Analyst', department: 'Workforce', start: 'Apr 2024', end: 'Feb 2025', summary: 'Built VBA macros and MS Access solutions to replace legacy Excel sheets, and delivered Power BI operational reports.' },
     { company: 'Ubiquity', role: 'MIS Reporting Analyst', department: 'Workforce', start: 'Jul 2023', end: 'Apr 2024', summary: 'Automated daily performance, absenteeism and the other common BPO reports with VBA macros, MS Access and Power BI.' },

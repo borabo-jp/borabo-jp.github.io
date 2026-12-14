@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react'
-import type { FlowSettings, SignalFlow } from './signal-flow'
+import type { FlowSettings, SignalFlow } from './cell-field'
 import './background.css'
 
 /** Where the content column sits, so the lines converge (and calm down) behind it. */
 export type ContentLayout = 'sidebar-expanded' | 'sidebar-collapsed' | 'full-width'
 
-/** Medium strength, calm speed, no mouse reaction, calmer behind the text. */
+/** Cells settle from scattered to a grid as the page scrolls; the cursor pushes them. Medium strength, calm speed, no mouse reaction, calmer behind the text. */
 const SETTINGS: FlowSettings = { strength: 0.8, speed: 1, calm: true }
 const CENTER_EASE = 0.08 // per frame: the calm zone glides with the content instead of jumping
 const BACKGROUND_DELAY_MS = 6000 // after load, for a visitor who has not touched anything yet
@@ -46,6 +46,7 @@ export function SignalFlowBackground({ layout }: { layout: ContentLayout }) {
     let flow: SignalFlow | null = null
     let frame = 0
     let cancelled = false
+    let order = 0.12
     let center = 0 // set in start(): reading styles here forced a style recalc during boot
     const cleanups: (() => void)[] = []
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -55,6 +56,10 @@ export function SignalFlowBackground({ layout }: { layout: ContentLayout }) {
       const target = contentCenter(layoutRef.current, window.innerWidth)
       center += (target - center) * (reduceMotion ? 1 : CENTER_EASE)
       flow.setCenter(center)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const goal = max > 0 ? Math.min(1, 0.12 + (window.scrollY / max) * 1.6) : 1
+      order += (goal - order) * (reduceMotion ? 1 : 0.06)
+      flow.setOrder(reduceMotion ? 1 : order)
       flow.render(now / 1000)
     }
 
@@ -64,10 +69,10 @@ export function SignalFlowBackground({ layout }: { layout: ContentLayout }) {
     }
 
     const start = async () => {
-      const { createSignalFlow } = await import('./signal-flow')
+      const { createCellField } = await import('./cell-field')
       if (cancelled) return
       center = contentCenter(layoutRef.current, window.innerWidth)
-      flow = createSignalFlow(canvas, readColors(), SETTINGS)
+      flow = createCellField(canvas, readColors(), SETTINGS)
 
       const resize = () => {
         flow?.resize(window.innerWidth, window.innerHeight)
@@ -85,6 +90,16 @@ export function SignalFlowBackground({ layout }: { layout: ContentLayout }) {
       themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
       cleanups.push(() => themeObserver.disconnect())
 
+      if (!reduceMotion) {
+        const move = (e: PointerEvent) => flow?.setPointer(e.clientX, e.clientY)
+        const leave = () => flow?.setPointer(null)
+        window.addEventListener('pointermove', move, { passive: true })
+        document.addEventListener('pointerleave', leave)
+        cleanups.push(() => {
+          window.removeEventListener('pointermove', move)
+          document.removeEventListener('pointerleave', leave)
+        })
+      }
       if (reduceMotion) draw(40_000)
       else frame = requestAnimationFrame(loop)
       canvas.dataset.ready = 'true'

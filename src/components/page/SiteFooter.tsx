@@ -13,16 +13,7 @@ export function SiteFooter() {
         <Link to="/privacy">Privacy Policy</Link>
         <Link to="/terms">Terms of Service</Link>
       </nav>
-      <p className="site-foot__notice">
-        Required Notice: Copyright (c) 2026 BrewedOps (
-        <a href="https://github.com/brewed-ops/portfoliov2-template" target="_blank" rel="noopener noreferrer">
-          github.com/brewed-ops/portfoliov2-template
-        </a>
-        ) ·{' '}
-        <a href="https://github.com/brewed-ops/portfoliov2-template/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
-          Licence
-        </a>
-      </p>
+      <p className="site-foot__notice">© {new Date().getFullYear()} {site.name}</p>
     </footer>
   )
 }

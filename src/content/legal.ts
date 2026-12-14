@@ -57,7 +57,7 @@ export const termsOfService: LegalDoc = {
     {
       heading: 'Intellectual property',
       paragraphs: [
-        'The copy, diagrams and my own work shown here belong to me. The site is built on the BrewedOps V2 portfolio template, used under its licence; see the notice in the footer.',
+        'The copy, diagrams and my own work shown here belong to me. Please ask before reusing them.',
       ],
     },
     {

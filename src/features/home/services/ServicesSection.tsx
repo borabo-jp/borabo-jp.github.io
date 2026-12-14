@@ -16,6 +16,8 @@ const pad = (n: number) => String(n).padStart(2, '0')
  * Phones: the same pile on native CSS sticky, without the sink. Reduced motion: a plain stack.
  * Every card opens the Work chapter that shows that service.
  */
+const chapterTarget = (id: string | undefined) => (id ? chapterPath(id) : '/#work')
+
 export function ServicesSection() {
   const sectionRef = useRef<HTMLElement>(null)
   useScrollScene(sectionRef, servicesScene)
@@ -37,7 +39,7 @@ export function ServicesSection() {
         {services.map((service, i) => (
           <li key={service.id} className="sv__item" style={{ '--i': i } as CSSProperties}>
             <Link
-              to={chapterPath(servicesSection.work[service.id] ?? 'screens')}
+              to={chapterTarget(servicesSection.work[service.id])}
               state={{ sheet: true }}
               preventScrollReset
               className="sv__card"

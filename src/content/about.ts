@@ -41,7 +41,7 @@ export type AboutCredential = {
 }
 
 export const credentials: AboutCredential[] = [
-  { id: 'role', title: 'Data & Automations Lead', detail: 'AMS Management · Feb 2026 to now' },
+  { id: 'role', title: 'Data & Automations', detail: 'AMS Management · Feb 2026 to now' },
   { id: 'place', title: `Based ${site.timePlace}`, detail: 'Philippine time (GMT+8)' },
   { id: 'hours', title: 'Flexible hours', detail: 'Mostly nights, to match US business hours' },
 ]

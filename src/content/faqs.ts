@@ -5,7 +5,7 @@ export const faqs = {
   whatYouBuild: {
     question: 'What do you actually build?',
     answer:
-      'Internal tools and data systems that replace manual spreadsheet work: desktop and web apps, BigQuery reporting pipelines, Apps Script dashboards, and scheduled automation and alerts. I document and test what I build so a team can run it.',
+      'Internal tools and data systems that replace manual spreadsheet work: desktop and web apps, BigQuery reporting pipelines, Apps Script dashboards, and scheduled automation and alerts, plus Claude-based AI workflows: skills, agents, MCP servers and API integrations. I document and test what I build so a team can run it.',
   },
   hours: {
     question: 'What hours do you work?',
@@ -13,7 +13,7 @@ export const faqs = {
   },
   tools: {
     question: 'Which tools do you work in?',
-    answer: 'BigQuery, SQL, Python, TypeScript, Google Apps Script, VBA, Power BI, Looker Studio and Excel, plus AI-assisted development with Claude.',
+    answer: 'BigQuery, SQL, Python, TypeScript, Google Apps Script, VBA, Power BI, Looker Studio and Excel, plus Claude for AI workflows (skills, agents, MCP servers) and API integrations.',
   },
   getInTouch: {
     question: 'How do I get in touch?',

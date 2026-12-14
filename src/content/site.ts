@@ -18,7 +18,7 @@ export const site = {
   },
   /** The live address, no trailing slash. Canonical URLs, the sitemap and the JSON-LD use it. */
   url: 'https://borabo-jp.github.io',
-  role: 'Data & Automations Lead',
+  role: 'Data & Automations',
   email: 'Jaypeeborabo81@gmail.com',
   emailSubject: 'Project inquiry',
   replyPromise: 'Reach me by email, Upwork or OnlineJobs.ph.',

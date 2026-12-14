@@ -56,12 +56,14 @@
 .wb__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(4, clamp(150px, 14.5cqi, 210px));
+  grid-template-rows: repeat(6, clamp(120px, 11cqi, 165px));
   grid-template-areas:
-    'web web web web web web app app app tic tic tic'
-    'web web web web web web app app app tic tic tic'
-    'aut aut aut aut fw  fw  app app app bp  bp  bp'
-    'aut aut aut aut ai  ai  bot bot bot bp  bp  bp';
+    'web web web web web web web app app app app app'
+    'web web web web web web web app app app app app'
+    'tic tic tic tic aut aut aut aut fw  fw  fw  fw'
+    'tic tic tic tic aut aut aut aut fw  fw  fw  fw'
+    'bp  bp  bp  bp  ai  ai  ai  ai  bot bot bot bot'
+    'bp  bp  bp  bp  ai  ai  ai  ai  bot bot bot bot';
   gap: 12px;
   margin: 0;
   padding: 0;

@@ -1,0 +1,71 @@
+.cfx-dot,
+.cfx-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.cfx-dot::after,
+.cfx-ring::after {
+  content: '';
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+.cfx-dot::after {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent);
+}
+.cfx-ring::after {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--accent);
+  opacity: 0.55;
+  transition: transform 220ms var(--ease-spring, ease), opacity 200ms, background-color 200ms;
+}
+.cfx-ring.is-hot::after {
+  transform: scale(1.7);
+  opacity: 0.9;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.cfx-ring.is-down::after {
+  transform: scale(0.7);
+}
+.has-cursor-fx,
+.has-cursor-fx a,
+.has-cursor-fx button {
+  cursor: none;
+}
+.sfx-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-1, var(--bg)) 85%, transparent);
+  color: var(--ink-2);
+  font: 600 12px/1 var(--font-mono, ui-monospace, monospace);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+.sfx-toggle:hover,
+.sfx-toggle[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (max-width: 700px) {
+  .sfx-toggle span {
+    display: none;
+  }
+}

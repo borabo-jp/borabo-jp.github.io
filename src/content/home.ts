@@ -10,7 +10,7 @@ export const homeHero = {
   headlineThin: 'Manual work,',
   headlineBold: 'made reliable.',
   subhead:
-    'Data & Automations Lead. 8+ years in data and reporting, 50+ manual workflows automated, and 801 automated tests across five shipped tools.',
+    'Data & Automations. 8+ years in data and reporting, 50+ manual workflows automated, and 801 automated tests across five shipped tools.',
   cta: { label: 'See the work', to: '/#work' },
 }
 

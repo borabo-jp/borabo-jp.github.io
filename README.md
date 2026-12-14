@@ -1,10 +1,8 @@
 # borabo-jp.github.io
 
-Portfolio site for John Patrick Borabo, Data & Automations Lead.
+Portfolio site for John Patrick Borabo, Data & Automations.
 
-Built on the BrewedOps V2 portfolio template (https://github.com/brewed-ops/portfoliov2-template),
-used under its PolyForm Noncommercial licence plus the additional permission for the owner's own
-portfolio. See `LICENSE`. Fonts and npm packages keep their own licences.
+Fonts and npm packages keep their own licences.
 
 ## Run it
 

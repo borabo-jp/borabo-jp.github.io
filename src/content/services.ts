@@ -19,6 +19,14 @@ export const servicesSection = {
 
 export const services: Service[] = [
   {
+    id: "ai-workflows",
+    title: "AI workflows and agents",
+    summary: "Claude-powered workflows that take routine work off the team.",
+    outcome: "Repeatable AI work",
+    bullets: ["Reusable skills and agents for recurring tasks", "MCP servers and API integrations to reach real data", "Documented so the team can run and extend them"],
+    tools: [tools.claude, tools.mcp, tools.restApis, tools.python],
+  },
+  {
     id: "internal-tools",
     title: "Internal tools",
     summary: "Desktop and web apps that replace fragile spreadsheet workflows.",
