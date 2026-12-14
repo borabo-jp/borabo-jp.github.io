@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router'
 import { ArrowUpRight } from '@phosphor-icons/react'
 import { homeHero } from '@/content/home'
+import { cv } from '@/content/site'
 import { useScrollScene } from '@/hooks/use-scroll-scene'
 import { scrollToSection } from '@/lib/motion/smooth-scroll'
 import { heroScene } from './hero-scene'
@@ -40,12 +41,15 @@ export function HeroSection() {
             // A new-tab click (Ctrl / Cmd / middle) keeps the link's own behaviour.
             if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return
             event.preventDefault()
-            scrollToSection('contact')
+            scrollToSection(homeHero.cta.to.split('#')[1] ?? 'work')
           }}
         >
           {homeHero.cta.label}
           <ArrowUpRight size={16} weight="bold" aria-hidden />
         </Link>
+        <a className="hero__cta btn-line" href={cv.href} download>
+          {cv.label}
+        </a>
       </div>
     </section>
   )

@@ -219,3 +219,27 @@
     padding-block: clamp(64px, 12vh, 120px);
   }
 }
+
+/* Short phones (toolbars showing): drop the proof lines so the pinned scene still fits. */
+@media (max-height: 680px) and (max-width: 699px) {
+  .cx__proof {
+    display: none;
+  }
+  .cx .wk-title {
+    font-size: 1.25rem;
+  }
+  .cx__pin {
+    gap: 10px;
+  }
+}
+@media (max-height: 600px) and (max-width: 699px) {
+  .cx__line {
+    display: none;
+  }
+  .cx__node {
+    padding: 6px 12px;
+  }
+  .cx__closing {
+    font-size: 0.95rem;
+  }
+}

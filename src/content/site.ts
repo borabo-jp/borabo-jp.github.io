@@ -21,7 +21,7 @@ export const site = {
   role: 'Data & Automations Lead',
   email: 'Jaypeeborabo81@gmail.com',
   emailSubject: 'Project inquiry',
-  replyPromise: 'Replies within one business day.',
+  replyPromise: 'Reach me by email, Upwork or OnlineJobs.ph.',
   location: 'Antipolo City, Philippines, GMT+8',
   /** Two-letter country code (ISO 3166) for the Person JSON-LD address. */
   countryCode: 'PH',

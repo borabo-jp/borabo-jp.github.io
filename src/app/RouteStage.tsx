@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { PageMeta } from './PageMeta'
 import type { PageRoute } from './routes'
 
@@ -23,6 +24,11 @@ export function RouteStage({ page, title, label }: Props) {
 
       <p className="font-mono text-[11px] tracking-[0.3em] text-ink-3 uppercase">{page?.path ?? '404'}</p>
       <h1 className="mt-6 text-[clamp(3rem,8vw,7.5rem)] leading-[0.85] font-thin tracking-[-0.05em] uppercase">{heading}</h1>
+      {page ? null : (
+        <Link to="/" className="mt-8 text-ink-2 underline">
+          Back home
+        </Link>
+      )}
       {page ? <p className="mt-8 max-w-[52ch] text-lede text-ink-2">{page.description}</p> : null}
     </section>
   )

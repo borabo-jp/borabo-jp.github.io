@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-template-v2",
+  "name": "borabo-jp-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -16,7 +16,8 @@
     "check:content": "node scripts/check-content.mjs",
     "test:model": "node --test scripts/chaos-model.test.mts",
     "check:chaos": "node scripts/check-chaos.mjs",
-    "check:career": "node scripts/check-career.mjs"
+    "check:career": "node scripts/check-career.mjs",
+    "check:regressions": "node scripts/check-regressions.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

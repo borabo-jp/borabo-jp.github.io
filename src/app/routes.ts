@@ -117,7 +117,7 @@ export const pages: PageRoute[] = [
     path: '/contact',
     label: 'Contact',
     title: `Contact | ${SUFFIX}`,
-    description: 'Get in touch about data, automation and internal tooling work. Replies within one business day.',
+    description: 'Get in touch about data, automation and internal tooling work.',
     icon: Envelope,
     group: 'general',
     section: 'contact',
