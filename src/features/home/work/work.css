@@ -56,14 +56,16 @@
 .wb__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(6, clamp(120px, 11cqi, 165px));
+  grid-template-rows: repeat(8, clamp(120px, 11cqi, 165px));
   grid-template-areas:
     'web web web web web web web app app app app app'
     'web web web web web web web app app app app app'
     'tic tic tic tic aut aut aut aut fw  fw  fw  fw'
     'tic tic tic tic aut aut aut aut fw  fw  fw  fw'
     'bp  bp  bp  bp  ai  ai  ai  ai  bot bot bot bot'
-    'bp  bp  bp  bp  ai  ai  ai  ai  bot bot bot bot';
+    'bp  bp  bp  bp  ai  ai  ai  ai  bot bot bot bot'
+    'sk  sk  sk  sk  sk  sk  sk  sk  sk  sk  sk  sk'
+    'sk  sk  sk  sk  sk  sk  sk  sk  sk  sk  sk  sk';
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -77,6 +79,7 @@
 .wb__cell[data-area='catalog-alerting'] { grid-area: bp; }
 .wb__cell[data-area='inventory-consolidation'] { grid-area: ai; }
 .wb__cell[data-area='campaign-pausing-tool'] { grid-area: bot; }
+.wb__cell[data-area='training-video-skill'] { grid-area: sk; }
 
 .wb__cell {
   min-width: 0;
@@ -178,14 +181,15 @@
 @container (max-width: 700px) {
   .wb__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 220px 180px 180px 200px 170px 160px;
+    grid-template-rows: 220px 180px 180px 200px 170px 160px 200px;
     grid-template-areas:
       'web web'
       'app tic'
       'app bp'
       'aut aut'
       'fw  ai'
-      'bot bot';
+      'bot bot'
+      'sk  sk';
     gap: 10px;
   }
 }

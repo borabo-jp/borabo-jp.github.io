@@ -19,7 +19,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' })
   const tiles = await page.locator('#work a.wb__tile').count()
-  check(tiles === 8, `Home shows 8 case-study tiles (${tiles})`)
+  check(tiles === 9, `Home shows 9 case-study tiles (${tiles})`)
   await page.evaluate(() => document.getElementById('work').scrollIntoView())
   await page.waitForTimeout(900)
   await page.screenshot({ path: `${OUT}bento.png` })

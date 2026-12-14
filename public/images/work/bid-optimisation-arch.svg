@@ -20,14 +20,14 @@
 <!-- Prep -->
 <rect class="box" x="10" y="8" width="380" height="56" rx="4"/>
 <text class="lbl" x="200" y="30" font-size="16" text-anchor="middle">Prep</text>
-<text class="sub" x="200" y="49" font-size="11" text-anchor="middle">scans ~35 client folders · cleans and splits weekly bulk export</text>
+<text class="sub" x="200" y="49" font-size="11" text-anchor="middle">scans 38 client folders · cleans and splits weekly bulk export</text>
 
 <path class="flow" d="M200,64 L200,84"/>
 
 <!-- Bid engine -->
 <rect class="box" x="10" y="84" width="380" height="56" rx="4"/>
 <text class="lbl" x="200" y="106" font-size="16" text-anchor="middle">Bid engine</text>
-<text class="sub" x="200" y="125" font-size="11" text-anchor="middle">~40 per-client workbooks · recompute bids/budgets vs. target ACOS</text>
+<text class="sub" x="200" y="125" font-size="11" text-anchor="middle">38 per-client workbooks · recompute bids/budgets vs. target ACOS</text>
 
 <path class="flow" d="M200,140 L200,160"/>
 

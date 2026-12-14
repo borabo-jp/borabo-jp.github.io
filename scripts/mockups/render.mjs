@@ -32,6 +32,12 @@ const spark = (pts, color = '#4f46e5') => { const w = 560, h = 150, m = Math.max
 
 const accts = ['Account 01', 'Account 02', 'Account 03', 'Account 04', 'Account 05', 'Account 06', 'Account 07', 'Account 08']
 const screens = {
+  'training-video-skill': shell('Lesson Studio', ['Source', 'Script', 'Voiceover', 'Build', 'Preview'], 1, 'Script review', 'Lesson 07 · from a team SOP · 42 spoken lines · waiting for approval',
+    kpis([['Source', 'SOP doc', '14 sections read', 'up'], ['Lines', '42', 'each with a visual note', 'up'], ['Runtime', '5:20', 'estimated', 'up'], ['Status', 'In review', 'voiceover next', 'warn']]) +
+    `<div class="row" style="flex:1"><div class="card" style="flex:1.5;padding:0;overflow:hidden"><table><tr><th style="width:40px">#</th><th>Spoken line</th><th>Visual note</th></tr>${rows([
+      [1, 'Every Monday, the team prepares the weekly cycle.', '[VISUAL] calendar, Monday highlighted'], [2, 'First, open the shared folder and check the new exports.', '[VISUAL] folder with 5 files sliding in'], [3, 'The tool validates every file before anything moves.', '[VISUAL] checklist ticking green'], [4, 'If a check fails, you will see exactly which row to fix.', '[VISUAL] red row zoom, tooltip'], [5, 'Press export and the file is ready to upload.', '[VISUAL] button press, file icon']])}</table></div><div class="card" style="flex:1"><div class="log"><b>1</b> read the source<br><b>2</b> draft the script<br><u>3</u> you review it here<br><span style="color:#71717a">4 add the voiceover MP3<br>5 build the 3D video<br>6 preview, then render the MP4</span></div><div style="margin-top:16px" class="bar"><i style="width:38%"></i></div></div></div>`,
+    '<span class="btn g">Request changes</span><span class="btn">Approve script</span>'),
+
   'campaign-launcher': shell('Campaign Launcher', ['Build', 'Ledger', 'Validation', 'Exports', 'Settings'], 1, 'Campaign ledger', 'Account 04 · 128 campaigns · ready to export',
     kpis([['Campaigns', '128', '+24 this batch', 'up'], ['Keywords', '4,310', '0 duplicates', 'up'], ['Rules passed', '46 / 46', 'all checks green', 'up'], ['Budget', '$2,940', '/ day', 'up']]) +
     `<div class="card" style="padding:0;overflow:hidden;flex:1"><table><tr><th>Campaign</th><th>Type</th><th>Match</th><th>Bid</th><th>Budget</th><th>Status</th></tr>${rows(

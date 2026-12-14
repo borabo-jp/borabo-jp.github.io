@@ -12,7 +12,6 @@ export type NavGroupId = 'menu' | 'discover' | 'general'
 
 export const NAV_GROUPS: { id: NavGroupId; label: string }[] = [
   { id: 'menu', label: 'Menu' },
-  { id: 'discover', label: 'Discover' },
   { id: 'general', label: 'General' },
 ]
 
