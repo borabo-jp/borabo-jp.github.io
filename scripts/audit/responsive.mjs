@@ -13,7 +13,7 @@ mkdirSync(OUT, { recursive: true })
 const WIDTHS = [320, 360, 375, 390, 414, 768, 834, 1024, 1280, 1440, 1920]
 const ROUTES = ['/', '/contact', '/proof', '/showcase', '/privacy', '/work/websites']
 const SHOOT = [320, 768, 1024]
-const SECTIONS = ['hero', 'manifesto', 'automation', 'work', 'services', 'about', 'proof', 'showcase', 'contact']
+const SECTIONS = ['hero', 'chaos', 'work', 'services', 'about', 'contact']
 
 const failures = []
 const browser = await chromium.launch()

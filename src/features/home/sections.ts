@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 import { AboutSection } from './about/AboutSection'
 import { HeroSection } from './hero/HeroSection'
-import { AutomationSection } from './automation/AutomationSection'
+import { ChaosSection } from './chaos/ChaosSection'
 import { ServicesSection } from './services/ServicesSection'
 import { WorkSection } from './work/WorkSection'
 import { ContactSection } from '@/features/contact/ContactPage'
@@ -15,7 +15,7 @@ export type HomeSection = { id: string; Component: ComponentType }
 
 export const homeSectionList: HomeSection[] = [
   { id: 'hero', Component: HeroSection },
-  { id: 'automation', Component: AutomationSection },
+  { id: 'chaos', Component: ChaosSection },
   { id: 'work', Component: WorkSection },
   { id: 'services', Component: ServicesSection },
   { id: 'about', Component: AboutSection },

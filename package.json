@@ -14,11 +14,12 @@
     "check:background": "node scripts/check-background.mjs",
     "check:work-sheet": "node scripts/check-work-sheet.mjs",
     "check:services": "node scripts/check-services.mjs",
-    "check:automation": "node scripts/check-automation.mjs",
     "check:about": "node scripts/check-about.mjs",
     "check:contact": "node scripts/check-contact.mjs",
     "postbuild": "node scripts/write-version.mjs",
-    "check:content": "node scripts/check-content.mjs"
+    "check:content": "node scripts/check-content.mjs",
+    "test:model": "node --test scripts/chaos-model.test.mts",
+    "check:chaos": "node scripts/check-chaos.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

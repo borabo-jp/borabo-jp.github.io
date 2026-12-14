@@ -8,7 +8,7 @@ export const site = {
   name: 'John Patrick Borabo',
   brand: 'John Patrick Borabo',
   /** The brand name as the sidebar logo shows it: the second part takes the accent color. */
-  brandParts: ['John Patrick', 'Borabo'],
+  brandParts: ['John Patrick ', 'Borabo'],
   /** The logo mark, one file per theme (`light` = for light backgrounds). */
   logo: {
     light: '/images/brand/mark.webp',
