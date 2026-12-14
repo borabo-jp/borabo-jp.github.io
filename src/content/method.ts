@@ -1,13 +1,13 @@
 import type { MethodStep } from './schema'
 
-/** Your method: the three jobs your service does for a client, in order. It names the steps of the Home automation diagram. */
+/** How the work goes: the three jobs, in order. */
 export const method = {
-  eyebrow: 'Your Method',
-  title: 'Attract. Nurture. Convert.',
-  summary: 'PLACEHOLDER - tell me what to put here: one line on the three jobs your work does for a client, in order.',
+  eyebrow: 'Method',
+  title: 'Understand. Build. Hand over.',
+  summary: 'Every tool I ship is understood first, built tested and scheduled, then documented so a team can run it.',
   steps: [
-    { name: 'Attract', body: 'PLACEHOLDER - tell me what to put here: one short line on step one.', inputs: ['Input A', 'Input B', 'Input C', 'Input D'] },
-    { name: 'Nurture', body: 'PLACEHOLDER - tell me what to put here: one short line on step two.', inputs: ['Input A', 'Input B', 'Input C'] },
-    { name: 'Convert', body: 'PLACEHOLDER - tell me what to put here: one short line on step three.', inputs: ['Input A', 'Input B', 'Input C'] },
+    { name: 'Understand', body: 'Sit with the manual work: where the files come from, who rebuilds what, and what a good result looks like.', inputs: ['Exports', 'Spreadsheets', 'Macros'] },
+    { name: 'Build', body: 'Replace it with a tested, scheduled system: an app, a pipeline or a dashboard.', inputs: ['Automated tests', 'Schedules', 'Alerts'] },
+    { name: 'Hand over', body: 'Write it up so someone else can run it, and train them.', inputs: ['SOPs', 'Documentation', 'Training'] },
   ] satisfies MethodStep[],
 }

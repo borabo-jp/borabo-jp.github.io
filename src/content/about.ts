@@ -24,10 +24,10 @@ export const aboutSection = {
 }
 
 export const capabilities: { title: string; tools: ToolMark[] }[] = [
-  { title: 'Role One', tools: [tools.toolA, tools.toolB, tools.toolC] },
-  { title: 'Role Two', tools: [tools.toolD, tools.toolE, tools.toolF, tools.toolG, tools.toolH] },
-  { title: 'Role Three', tools: [tools.toolD, tools.toolI, tools.toolJ, tools.toolK, tools.toolL] },
-  { title: 'Role Four', tools: [tools.toolF, tools.toolG, tools.toolH] },
+  { title: 'Data and warehousing', tools: [tools.bigquery, tools.sql, tools.python, tools.cloudRun] },
+  { title: 'Internal apps', tools: [tools.typescript, tools.react, tools.electron] },
+  { title: 'Automation', tools: [tools.appsScript, tools.vba, tools.powershell] },
+  { title: 'Reporting and BI', tools: [tools.looker, tools.powerBi, tools.excel, tools.sheets] },
 ]
 
 export type AboutCredential = {

@@ -79,8 +79,8 @@ export function AboutSection() {
             <li key={c.title} className="ab__cap">
               <span className="ab__keys">
                 {c.tools.map((t) => (
-                  <span key={t.name} className="ab__key" title={t.name}>
-                    <img src={t.logo} alt={t.name} width={20} height={20} loading="lazy" decoding="async" />
+                  <span key={t.name} className="ab__key ab__key--text">
+                    {t.name}
                   </span>
                 ))}
               </span>

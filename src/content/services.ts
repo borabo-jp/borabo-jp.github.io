@@ -2,66 +2,68 @@ import type { Service } from './schema'
 import { tools } from './tools'
 
 export const servicesPage = {
-  eyebrow: 'Services',
-  title: 'Everything you offer, in one line each.',
-  lede: 'PLACEHOLDER - tell me what to put here: one sentence on what you offer and how a client can combine it.',
+  eyebrow: 'Capabilities',
+  title: 'What I build, in one line each.',
+  lede: 'Internal tools, data pipelines, reporting, automation and the documentation that lets a team run them.',
 }
 
-/**
- * The Home Services section: a stack of cards dealt onto a pile as the page scrolls. The display line
- * is the thin + bold pair below.
- */
+/** The Home Capabilities section: a stack of cards dealt onto a pile as the page scrolls. */
 export const servicesSection = {
   eyebrow: servicesPage.eyebrow,
   titleThin: 'Pick one',
   titleBold: 'or stack a few.',
-  explore: 'Explore',
-  /** The Work chapter each card opens, by service id (a chapter id from home.ts). */
-  work: { 'service-1': 'screens', 'service-2': 'featured', 'service-3': 'websites', 'service-4': 'websites', 'service-5': 'apps' } as Record<string, string>,
+  explore: 'See an example',
+  /** The case study each card opens, by service id. */
+  work: {"internal-tools": "campaign-launcher", "data-pipelines": "reporting-pipelines", "reporting": "kpi-dashboards", "automation": "bid-optimisation-autorun", "modernisation": "campaign-launcher", "enablement": "inventory-consolidation"} as Record<string, string>,
 }
-
-const SUMMARY = 'PLACEHOLDER - tell me what to put here: the benefit of this service in one line.'
-const BULLET = 'PLACEHOLDER - tell me what to put here: one short benefit'
 
 export const services: Service[] = [
   {
-    id: 'service-1',
-    title: 'Service One',
-    summary: SUMMARY,
-    outcome: 'Outcome One',
-    bullets: [BULLET, BULLET, BULLET],
-    tools: [tools.toolA, tools.toolB, tools.toolC],
+    id: "internal-tools",
+    title: "Internal tools",
+    summary: "Desktop and web apps that replace fragile spreadsheet workflows.",
+    outcome: "Fewer manual steps",
+    bullets: ["Replace Excel/VBA workbooks with tested apps", "Built for the team that runs them", "Shipped as a single file or web app"],
+    tools: [tools.typescript, tools.react, tools.electron, tools.python],
   },
   {
-    id: 'service-2',
-    title: 'Service Two',
-    summary: SUMMARY,
-    outcome: 'Outcome Two',
-    bullets: [BULLET, BULLET, BULLET],
-    tools: [tools.toolD, tools.toolE, tools.toolF],
+    id: "data-pipelines",
+    title: "Data pipelines and warehousing",
+    summary: "Scattered exports become one trusted, queryable home.",
+    outcome: "One source of truth",
+    bullets: ["Scheduled loads from shared drives and APIs", "Validated, typed and unit-tested transforms", "BigQuery tables and views"],
+    tools: [tools.bigquery, tools.python, tools.sql, tools.cloudRun],
   },
   {
-    id: 'service-3',
-    title: 'Service Three',
-    summary: SUMMARY,
-    outcome: 'Outcome Three',
-    bullets: [BULLET, BULLET, BULLET],
-    tools: [tools.toolG, tools.toolH, tools.toolI],
+    id: "reporting",
+    title: "Reporting and dashboards",
+    summary: "Live views that replace weekly copy-paste.",
+    outcome: "Always-current numbers",
+    bullets: ["Apps Script, Looker Studio and Power BI", "Built on the warehouse, not on exports", "KPIs account teams actually use"],
+    tools: [tools.appsScript, tools.looker, tools.powerBi, tools.sheets],
   },
   {
-    id: 'service-4',
-    title: 'Service Four',
-    summary: SUMMARY,
-    outcome: 'Outcome Four',
-    bullets: [BULLET, BULLET, BULLET],
-    tools: [tools.toolJ, tools.toolK, tools.toolL],
+    id: "automation",
+    title: "Workflow automation and alerts",
+    summary: "Scheduled jobs and alerts that run without anyone remembering to click.",
+    outcome: "Runs on its own",
+    bullets: ["Weekly cycles run on a schedule", "Alerts go to the right team", "Failures are caught and reported"],
+    tools: [tools.powershell, tools.vba, tools.python, tools.appsScript],
   },
   {
-    id: 'service-5',
-    title: 'Service Five',
-    summary: SUMMARY,
-    outcome: 'Outcome Five',
-    bullets: [BULLET, BULLET, BULLET],
-    tools: [tools.toolA, tools.toolF, tools.toolK],
+    id: "modernisation",
+    title: "Spreadsheet and macro modernisation",
+    summary: "Legacy Excel and VBA reimplemented as maintainable, tested code.",
+    outcome: "Safe to change",
+    bullets: ["Behaviour preserved and proven by tests", "Source files never mutated", "No more fear of the one macro"],
+    tools: [tools.vba, tools.excel, tools.access, tools.typescript],
+  },
+  {
+    id: "enablement",
+    title: "Team enablement and documentation",
+    summary: "Tools only help if a team can run them.",
+    outcome: "Someone else can run it",
+    bullets: ["SOPs and training for new team members", "Documented, tested hand-over", "Onboarding and mentoring"],
+    tools: [tools.sheets, tools.excel, tools.appsScript],
   },
 ]

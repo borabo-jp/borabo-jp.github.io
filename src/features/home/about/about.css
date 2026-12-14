@@ -318,3 +318,11 @@ a.ab__cred:focus-visible,
     animation-name: none;
   }
 }
+
+.ab__key--text {
+  width: auto;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}

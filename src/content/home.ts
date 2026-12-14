@@ -7,8 +7,8 @@ export { findChapter, chapterPath, workChapters }
  * features/home/hero/hero.css so it fills the column: re-measure it when you change the words.
  */
 export const homeHero = {
-  headlineThin: 'I turn messy data work',
-  headlineBold: 'into systems a team can run.',
+  headlineThin: 'Manual work,',
+  headlineBold: 'made reliable.',
   subhead:
     'Data & Automations Lead. 8+ years in data and reporting, 50+ manual workflows automated, and 801 automated tests across five shipped tools.',
   cta: { label: 'See the work', to: '/#work' },
