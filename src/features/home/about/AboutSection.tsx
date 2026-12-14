@@ -77,14 +77,10 @@ export function AboutSection() {
         <ul className="ab__caps">
           {capabilities.map((c, i) => (
             <li key={c.title} className="ab__cap">
-              <span className="ab__keys">
-                {c.tools.map((t) => (
-                  <span key={t.name} className="ab__key ab__key--text">
-                    {t.name}
-                  </span>
-                ))}
+              <span className="ab__cap-title">
+                {c.title}
+                <small className="ab__cap-tools">{c.tools.map((t) => t.name).join(' · ')}</small>
               </span>
-              <span className="ab__cap-title">{c.title}</span>
               <span className="ab__cap-i" aria-hidden>
                 {pad2(i + 1)}
               </span>

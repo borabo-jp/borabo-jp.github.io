@@ -326,3 +326,21 @@ a.ab__cred:focus-visible,
   font-size: 11px;
   white-space: nowrap;
 }
+
+.ab__cap-tools {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+.ab__pic img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(60vh, 440px);
+  margin-inline: auto;
+  border-radius: 24px;
+  object-fit: cover;
+}

@@ -17,7 +17,11 @@ export function scanText(text) {
   const hits = []
   text.split('\n').forEach((line, i) => {
     const lower = line.toLowerCase()
-    for (const term of FORBIDDEN) if (lower.includes(term.toLowerCase())) hits.push({ line: i + 1, term })
+    for (const term of FORBIDDEN) {
+      // PLACEHOLDER is the template's marker (upper case); the HTML `placeholder` attribute is legitimate.
+      const found = term === 'PLACEHOLDER' ? line.includes(term) : lower.includes(term.toLowerCase())
+      if (found) hits.push({ line: i + 1, term })
+    }
   })
   return hits
 }

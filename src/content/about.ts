@@ -15,11 +15,11 @@ export const aboutSection = {
   leadQuiet: 'Now I build the internal apps, BigQuery pipelines and dashboards that replace them, and lead the work.',
   note: 'I lead the data and automation function at AMS Management and train the people who run what I build.',
   picture: {
-    src: '/images/profile/desk.webp',
-    srcSet: '/images/profile/800/desk.webp 800w, /images/profile/desk.webp 1200w',
-    alt: `Illustration of ${site.name} at a desk, working at a monitor with a coffee beside them`,
-    width: 1200,
-    height: 889,
+    src: '/images/profile/avatar.webp',
+    srcSet: '/images/profile/avatar.webp 400w',
+    alt: `Portrait of ${site.name}`,
+    width: 400,
+    height: 400,
   } satisfies Image,
 }
 
