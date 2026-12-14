@@ -209,9 +209,30 @@ function Groups({ items }: { items: WorkItem[] }) {
 
 /** One build with a gallery (the featured project). */
 function Single({ chapter }: { chapter: WorkChapter }) {
-  const { lead, gallery = [], link } = chapter
+  const { lead, gallery = [], link, story, stack } = chapter
   return (
     <div className="sh__single">
+      {story ? (
+        <div className="sh__story" data-reveal>
+          <h3>The problem</h3>
+          <p>{story.problem}</p>
+          <h3>What I built</h3>
+          <p>{story.built}</p>
+          {story.outcome ? (
+            <>
+              <h3>The outcome</h3>
+              <p>{story.outcome}</p>
+            </>
+          ) : null}
+          {stack?.length ? (
+            <ul className="sh__stack" aria-label="Stack">
+              {stack.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
       {lead ? (
         <a className="sh__shot sh__shot--lead" href={link?.href ?? lead.src} target="_blank" rel="noopener" data-reveal>
           <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} decoding="async" />

@@ -343,3 +343,35 @@ a:hover .sh__name svg {
     gap: 48px 40px;
   }
 }
+
+.sh__story h3 {
+  margin: 20px 0 6px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.sh__story p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.sh__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.sh__stack li {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}

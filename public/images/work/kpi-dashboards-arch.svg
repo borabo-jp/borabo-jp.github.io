@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 228" role="img" aria-label="Flow diagram. Materialised BigQuery tables are read by a Google Apps Script web app, which serves the all-brands view, brand pages with performance and advertising tabs, and alerts.">
+<title>KPI dashboard</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2d78c2"/></marker></defs>
+<rect x="50" y="22" width="300" height="44" rx="8" fill="#d3dde0" stroke="#4a545e" stroke-width="1.5"/>
+<text x="200.0" y="49.0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#14202b">Materialised BigQuery tables</text>
+<path d="M200.0 68 V89" stroke="#2d78c2" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="50" y="92" width="300" height="44" rx="8" fill="#d3dde0" stroke="#4a545e" stroke-width="1.5"/>
+<text x="200.0" y="119.0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#14202b">Apps Script web app</text>
+<path d="M200.0 138 V159" stroke="#2d78c2" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="50" y="162" width="300" height="44" rx="8" fill="#0e5a55" stroke="#0e5a55" stroke-width="1.5"/>
+<text x="200.0" y="189.0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffffff">Brand pages and alerts</text>
+</svg>

@@ -119,6 +119,10 @@ export type WorkChapter = {
   /** The logo face a tile shows when the chapter has no landscape picture: these logos as embossed app
    *  icons on paper. 3 fan out (the middle one leads), 2 = a mark with a badge, 1 = one large mark. */
   marks?: ToolMark[]
+  /** A case study's narrative: rendered as labelled paragraphs on the sheet. */
+  story?: { problem: string; built: string; outcome?: string }
+  /** Tools used, shown as chips on the sheet. */
+  stack?: string[]
   /** The builds, shown as the sheet's showcase. Empty for a single-build chapter. */
   items: WorkItem[]
   /** Single-build chapters: a lead picture, a gallery and a live link instead of items. */

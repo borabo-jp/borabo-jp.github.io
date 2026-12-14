@@ -1,196 +1,118 @@
-import type { AiGroup, AppBuild, Demo, Image, LinkRef } from './schema'
+import type { WorkChapter } from './schema'
 
-export const workPage = {
-  eyebrow: 'Work',
-  title: 'Real builds you can open.',
-  lede: 'PLACEHOLDER - tell me what to put here: one sentence on what the visitor can open in this section.',
-}
-
-/* ---------- Featured project ---------- */
-
-const shot = (file: string, alt: string, width: number, height: number): Image => ({
-  src: `/images/work/${file}`,
-  alt,
-  width,
-  height,
-})
-
-export const featuredProject = {
-  kicker: 'Featured project',
-  title: 'Featured Project',
-  summary: 'PLACEHOLDER - tell me what to put here: two sentences on the project you are proudest of and the result it got.',
-  link: { label: 'Open the live project', href: '#', external: true } satisfies LinkRef,
-  gallery: [
-    shot('gallery-1.webp', 'Featured project, screen 1', 1600, 900),
-    shot('gallery-2.webp', 'Featured project, screen 2', 1600, 900),
-    shot('gallery-3.webp', 'Featured project, screen 3', 1600, 900),
-    shot('gallery-4.webp', 'Featured project, screen 4', 1600, 900),
-    shot('gallery-5.webp', 'Featured project, screen 5', 1600, 900),
-    shot('gallery-6.webp', 'Featured project, screen 6', 1600, 900),
-  ],
-}
-
-/* ---------- Case studies and the process doc ---------- */
-
-export const caseStudies: { id: string; title: string; summary: string; link: LinkRef }[] = [
+/**
+ * The case studies, in bento order. Each is a single-build chapter: a diagram, the problem, what was
+ * built, the outcome and the stack. The bento's grid areas in features/home/work/work.css are keyed by
+ * these ids. Client and vendor names are deliberately absent (npm run check:content enforces it).
+ */
+export const workChapters: WorkChapter[] = [
   {
-    id: 'case-study-1',
-    title: 'Case Study 1',
-    summary: 'PLACEHOLDER - tell me what to put here: two sentences on the problem, what you built and the result.',
-    link: { label: 'Read the case study', href: '#', external: true },
+    id: "campaign-launcher",
+    title: "Replacing a 211,000-line Excel macro with a tested campaign generator",
+    line: "A legacy Excel/VBA workbook of about 211,000 lines.",
+    count: 1,
+    unit: "desktop app",
+    description: "The 211,000-line macro is replaced by a tested app the team starts by double-clicking one file.",
+    items: [],
+    lead: { src: '/images/work/campaign-launcher-arch.svg', alt: "Replacing a 211,000-line Excel macro with a tested campaign generator, diagram", width: 400, height: 340 },
+    tile: { src: '/images/work/campaign-launcher-arch.svg', alt: "Replacing a 211,000-line Excel macro with a tested campaign generator, diagram", width: 400, height: 340 },
+    story: { problem: "Campaign setup for Amazon Sponsored Products ran through a legacy Excel/VBA workbook of about 211,000 lines.", built: "A Windows desktop app that turns a spreadsheet of products and keywords into upload-ready Amazon Sponsored Products bulk files: a tested reimplementation of the workbook.", outcome: "The 211,000-line macro is replaced by a tested app the team starts by double-clicking one file." },
+    stack: ["Electron", "React", "TypeScript", "Vite"],
   },
   {
-    id: 'case-study-2',
-    title: 'Case Study 2',
-    summary: 'PLACEHOLDER - tell me what to put here: two sentences on the problem, what you built and the result.',
-    link: { label: 'Read the case study', href: '#', external: true },
-  },
-]
-
-export const processDoc = {
-  title: 'Process Doc',
-  summary: 'PLACEHOLDER - tell me what to put here: two sentences on the document you show, such as a plan or a spec, and why it earns trust.',
-  link: { label: 'Open the sample doc', href: '/demos/plans/sample-plan.html', external: true } satisfies LinkRef,
-}
-
-/* ---------- Screens ---------- */
-
-export const screens: { id: string; name: string; kicker: string; summary: string }[] = [
-  { id: 'screen-1', name: 'Screen One', kicker: 'Screen', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what this screen shows.' },
-  { id: 'screen-2', name: 'Screen Two', kicker: 'Screen', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what this screen shows.' },
-  { id: 'screen-3', name: 'Screen Three', kicker: 'Screen', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what this screen shows.' },
-  { id: 'screen-4', name: 'Screen Four', kicker: 'Screen', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what this screen shows.' },
-  { id: 'screen-5', name: 'Screen Five', kicker: 'Screen', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what this screen shows.' },
-  { id: 'screen-6', name: 'Screen Six', kicker: 'Screen', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what this screen shows.' },
-]
-
-/* ---------- Websites (self-contained demo pages in public/demos) ---------- */
-
-const demo = (dir: string, file: string, label: string, tag: string, summary: string): Demo => ({
-  id: file,
-  label,
-  tag,
-  summary,
-  href: `/demos/${dir}/${file}.html`,
-})
-
-const SITE_SUMMARY = 'PLACEHOLDER - tell me what to put here: one sentence on the site and who it is for.'
-const FUNNEL_SUMMARY = 'PLACEHOLDER - tell me what to put here: one sentence on what this funnel page does.'
-const BOOKING_SUMMARY = 'PLACEHOLDER - tell me what to put here: one sentence on the booking page and its audience.'
-
-export const sampleSites: Demo[] = [
-  demo('sites', 'site-1', 'Sample Site 1', 'Website', SITE_SUMMARY),
-  demo('sites', 'site-2', 'Sample Site 2', 'Website', SITE_SUMMARY),
-  demo('sites', 'site-3', 'Sample Site 3', 'Website', SITE_SUMMARY),
-  demo('sites', 'site-4', 'Sample Site 4', 'Website', SITE_SUMMARY),
-]
-
-export const funnelPages: Demo[] = [
-  demo('funnels', 'funnel-1', 'Funnel Page 1', 'Funnel', FUNNEL_SUMMARY),
-  demo('funnels', 'funnel-2', 'Funnel Page 2', 'Funnel', FUNNEL_SUMMARY),
-  demo('funnels', 'funnel-3', 'Funnel Page 3', 'Funnel', FUNNEL_SUMMARY),
-  demo('funnels', 'funnel-4', 'Funnel Page 4', 'Funnel', FUNNEL_SUMMARY),
-]
-
-export const bookingPages: Demo[] = [
-  demo('funnels', 'booking-1', 'Booking Page 1', 'Booking', BOOKING_SUMMARY),
-  demo('funnels', 'booking-2', 'Booking Page 2', 'Booking', BOOKING_SUMMARY),
-]
-
-/* ---------- Apps and extensions ---------- */
-
-export const apps: AppBuild[] = [
-  {
-    id: 'app-1',
-    name: 'App One',
-    kind: 'Mobile app',
-    tagline: 'Your tagline here.',
-    summary: 'PLACEHOLDER - tell me what to put here: two sentences on what the app does and who uses it.',
-    status: 'Beta',
-    image: { src: '/images/apps/app-1.webp', alt: 'App One store screen', width: 540, height: 1200 },
+    id: "bid-optimisation-autorun",
+    title: "Automating a 38-workbook weekly bid cycle without a single bad upload",
+    line: "Scheduled automation for the weekly bid cycle.",
+    count: 1,
+    unit: "automation",
+    description: "A 38-workbook weekly cycle that runs on schedule without a single bad upload.",
+    items: [],
+    lead: { src: '/images/work/bid-optimisation-arch.svg', alt: "Automating a 38-workbook weekly bid cycle without a single bad upload, diagram", width: 400, height: 400 },
+    tile: { src: '/images/work/bid-optimisation-arch.svg', alt: "Automating a 38-workbook weekly bid cycle without a single bad upload, diagram", width: 400, height: 400 },
+    story: { problem: "The weekly Sponsored Products and Sponsored Display bid-optimisation cycle meant working through a fleet of client workbooks by hand.", built: "Scheduled VBA and PowerShell automation that runs the whole cycle across the workbook fleet, driving Excel through COM from Windows Task Scheduler.", outcome: "A 38-workbook weekly cycle that runs on schedule without a single bad upload." },
+    stack: ["VBA", "PowerShell", "Task Scheduler", "Excel COM"],
   },
   {
-    id: 'app-2',
-    name: 'App Two',
-    kind: 'Mobile app',
-    tagline: 'Your tagline here.',
-    summary: 'PLACEHOLDER - tell me what to put here: two sentences on what the app does and who uses it.',
-    status: 'Beta',
-    image: { src: '/images/apps/app-2.webp', alt: 'App Two screens', width: 480, height: 266 },
+    id: "reporting-pipelines",
+    title: "Turning shared-drive exports into BigQuery reporting",
+    line: "Pipelines that replace spreadsheet backends.",
+    count: 1,
+    unit: "cloud pipeline",
+    description: "A single queryable home in BigQuery that Looker Studio reads, instead of a folder of exports.",
+    items: [],
+    lead: { src: '/images/work/reporting-pipelines-arch.svg', alt: "Turning shared-drive exports into BigQuery reporting, diagram", width: 400, height: 330 },
+    tile: { src: '/images/work/reporting-pipelines-arch.svg', alt: "Turning shared-drive exports into BigQuery reporting, diagram", width: 400, height: 330 },
+    story: { problem: "Brand reporting lived in Google Sheets fed by Apps Script importers and manual file drops.", built: "Scheduled Python pipelines that pick up exports from shared-drive folders, filter and type them, and upsert them into BigQuery tables and views. Transforms are unit-tested, rejected files are set aside with a reason, and one deployment covers several brand accounts.", outcome: "A single queryable home in BigQuery that Looker Studio reads, instead of a folder of exports." },
+    stack: ["Python", "BigQuery", "Cloud Functions", "Google Drive", "Looker Studio"],
   },
   {
-    id: 'app-3',
-    name: 'App Three',
-    kind: 'Mobile app',
-    tagline: 'Your tagline here.',
-    summary: 'PLACEHOLDER - tell me what to put here: two sentences on what the app does and who uses it.',
-    status: 'Free',
-    image: { src: '/images/apps/app-3.webp', alt: 'App Three screens', width: 480, height: 266 },
+    id: "kpi-dashboards",
+    title: "Live brand KPI dashboards on BigQuery with Apps Script",
+    line: "Agency-wide KPIs in one web app.",
+    count: 1,
+    unit: "web app",
+    description: "Agency-wide brand KPIs in one place, backed by the warehouse instead of copy-paste.",
+    items: [],
+    lead: { src: '/images/work/kpi-dashboards-arch.svg', alt: "Live brand KPI dashboards on BigQuery with Apps Script, diagram", width: 400, height: 220 },
+    tile: { src: '/images/work/kpi-dashboards-arch.svg', alt: "Live brand KPI dashboards on BigQuery with Apps Script, diagram", width: 400, height: 220 },
+    story: { problem: "Account teams needed one live view of brand and campaign KPIs, not a sheet per account.", built: "Google Apps Script web apps in plain HTML, CSS and JavaScript with no build step, reading materialised BigQuery tables: an all-brands table, brand pages with performance and advertising tabs, alerts, and a view of which top campaigns are losing momentum.", outcome: "Agency-wide brand KPIs in one place, backed by the warehouse instead of copy-paste." },
+    stack: ["Google Apps Script", "BigQuery", "JavaScript", "HtmlService"],
   },
   {
-    id: 'extension-1',
-    name: 'Extension One',
-    kind: 'Browser extension',
-    tagline: 'Your tagline here.',
-    summary: 'PLACEHOLDER - tell me what to put here: one or two sentences on what the extension does in one click.',
-    image: { src: '/images/apps/extension-1.webp', alt: 'Extension One popup', width: 419, height: 597 },
+    id: "search-term-audit",
+    title: "Finding where an advertiser bids against themselves",
+    line: "Keyword cannibalisation, found and cleaned up.",
+    count: 1,
+    unit: "desktop app",
+    description: "Self-bidding is found and cleaned up from a single bulk file, and the tool no longer hangs on files that froze standard readers.",
+    items: [],
+    lead: { src: '/images/work/search-term-audit-arch.svg', alt: "Finding where an advertiser bids against themselves, diagram", width: 400, height: 416 },
+    tile: { src: '/images/work/search-term-audit-arch.svg', alt: "Finding where an advertiser bids against themselves, diagram", width: 400, height: 416 },
+    story: { problem: "An advertiser can bid against themselves: duplicate keywords and competing campaigns chasing the same search terms.", built: "A desktop tool that detects Sponsored Products keyword cannibalisation and writes Amazon-ready pause files, built around a hand-written zip reader that sidesteps a silent infinite-hang defect in standard xlsx readers.", outcome: "Self-bidding is found and cleaned up from a single bulk file, and the tool no longer hangs on files that froze standard readers." },
+    stack: ["Electron", "React", "TypeScript", "ExcelJS"],
   },
   {
-    id: 'extension-2',
-    name: 'Extension Two',
-    kind: 'Browser extension',
-    tagline: 'Your tagline here.',
-    summary: 'PLACEHOLDER - tell me what to put here: one or two sentences on what the extension does in one click.',
-    image: { src: '/images/apps/extension-2.webp', alt: 'Extension Two popup', width: 403, height: 306 },
+    id: "catalog-alerting",
+    title: "Catching catalog problems automatically instead of stumbling into them",
+    line: "A scheduled digest of what actually changed.",
+    count: 1,
+    unit: "cloud service",
+    description: "Piloted on a single seller account: changes arrive as one grouped digest instead of being discovered by accident.",
+    items: [],
+    lead: { src: '/images/work/catalog-alerting-arch.svg', alt: "Catching catalog problems automatically instead of stumbling into them, diagram", width: 460, height: 370 },
+    tile: { src: '/images/work/catalog-alerting-arch.svg', alt: "Catching catalog problems automatically instead of stumbling into them, diagram", width: 460, height: 370 },
+    story: { problem: "Catalog problems such as policy violations and inactive listings were found by stumbling into them.", built: "A scheduled Cloud Run and BigQuery service that compares today's catalog state with a rolling history, runs five isolated diff rules and sends a grouped digest of what changed.", outcome: "Piloted on a single seller account: changes arrive as one grouped digest instead of being discovered by accident." },
+    stack: ["Python", "BigQuery", "Cloud Run", "Cloud Scheduler"],
+  },
+  {
+    id: "inventory-consolidation",
+    title: "One monthly inventory snapshot instead of fifteen files",
+    line: "A month-end inventory master, built automatically.",
+    count: 1,
+    unit: "spreadsheet automation",
+    description: "One place to see inventory position per brand every month, without opening 15 files.",
+    items: [],
+    lead: { src: '/images/work/inventory-consolidation-arch.svg', alt: "One monthly inventory snapshot instead of fifteen files, diagram", width: 400, height: 250 },
+    tile: { src: '/images/work/inventory-consolidation-arch.svg', alt: "One monthly inventory snapshot instead of fifteen files, diagram", width: 400, height: 250 },
+    story: { problem: "Leadership had to open about 15 brand forecasting sheets to see the month-end inventory position.", built: "An Apps Script project that pulls standardised inventory columns from each brand sheet into one consolidated master each month. The column-mapping and date logic is unit-tested in Node.", outcome: "One place to see inventory position per brand every month, without opening 15 files." },
+    stack: ["Google Apps Script", "JavaScript", "clasp", "Node test runner"],
+  },
+  {
+    id: "campaign-pausing-tool",
+    title: "Automating a weekly pause pass across 38 client accounts without ever touching the source file",
+    line: "Two rule sets, applied to every account.",
+    count: 1,
+    unit: "desktop app",
+    description: "A weekly pause pass across 38 client accounts that never touches the source file.",
+    items: [],
+    lead: { src: '/images/work/campaign-pausing-tool-arch.svg', alt: "Automating a weekly pause pass across 38 client accounts without ever touching the source file, diagram", width: 460, height: 356 },
+    tile: { src: '/images/work/campaign-pausing-tool-arch.svg', alt: "Automating a weekly pause pass across 38 client accounts without ever touching the source file, diagram", width: 460, height: 356 },
+    story: { problem: "Each week, every account's prep workbook needed two precise rule sets applied to decide what to pause.", built: "A Windows desktop app that applies both rule sets to every account's prep workbook and writes upload-ready pause files, without mutating the file it reads from.", outcome: "A weekly pause pass across 38 client accounts that never touches the source file." },
+    stack: ["Electron", "React", "TypeScript", "ExcelJS"],
   },
 ]
 
-/* ---------- Side projects and experiments (no pictures: the sheet lists them) ---------- */
-
-export const sideProjects: AiGroup[] = [
-  {
-    title: 'Group One',
-    summary: 'PLACEHOLDER - tell me what to put here: one line on what this group of projects has in common.',
-    builds: [
-      { name: 'Side Project 1', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what it does.', stack: 'Stack A, Stack B', status: 'Live' },
-      { name: 'Side Project 2', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what it does.', stack: 'Stack A, Stack C', status: 'Internal' },
-      { name: 'Side Project 3', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what it does.', stack: 'Stack B, Stack C', status: 'Internal' },
-      { name: 'Side Project 4', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what it does.', stack: 'Stack A, Stack D', status: 'Internal' },
-    ],
-  },
-  {
-    title: 'Group Two',
-    summary: 'PLACEHOLDER - tell me what to put here: one line on what this group of projects has in common.',
-    builds: [
-      { name: 'Side Project 5', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what it does.', stack: 'Stack B, Stack D', status: 'Live' },
-      { name: 'Side Project 6', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what it does.', stack: 'Stack C, Stack D', status: 'Live' },
-    ],
-  },
-]
-
-export const experiments: AiGroup[] = [
-  {
-    title: 'Experiments',
-    summary: 'PLACEHOLDER - tell me what to put here: one line on what these experiments are.',
-    builds: [
-      { name: 'Experiment 1', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what it does.', stack: 'Stack A', status: 'Live' },
-      { name: 'Experiment 2', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what it does.', stack: 'Stack B', status: 'Live' },
-      { name: 'Experiment 3', summary: 'PLACEHOLDER - tell me what to put here: one sentence on what it does.', stack: 'Stack C', status: 'Live' },
-    ],
-  },
-]
-
-const buildsIn = (groups: AiGroup[]) => groups.reduce((n, g) => n + g.builds.length, 0)
-
-/** Number of builds across every Work chapter, shown as the sidebar badge. Derived, never typed in. */
-export const workCount =
-  1 +
-  caseStudies.length +
-  1 +
-  screens.length +
-  sampleSites.length +
-  funnelPages.length +
-  bookingPages.length +
-  apps.length +
-  buildsIn(sideProjects) +
-  buildsIn(experiments)
+export const workCount = workChapters.length
+export const findChapter = (id: string | undefined) => workChapters.find((chapter) => chapter.id === id)
+/** The URL of a chapter's sheet. Real, shareable and in the sitemap. */
+export const chapterPath = (id: string) => `/work/${id}`
