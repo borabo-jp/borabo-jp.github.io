@@ -1,29 +1,27 @@
 # borabo-jp.github.io
 
-Portfolio site for John Patrick Borabo — Automation & Data Systems Specialist.
+Portfolio site for John Patrick Borabo, Data & Automations Lead.
 
-Hand-written HTML and CSS. No framework, no build step, no dependencies, no
-JavaScript beyond a scroll-reveal observer. Deployed via GitHub Pages.
+Built on the BrewedOps V2 portfolio template (https://github.com/brewed-ops/portfoliov2-template),
+used under its PolyForm Noncommercial licence plus the additional permission for the owner's own
+portfolio. See `LICENSE`. Fonts and npm packages keep their own licences.
 
-## Structure
+## Run it
 
-- `index.html` — landing page
-- `work/*.html` — one page per case study
-- `assets/css/site.css` — all styling; design tokens at the top
-- `assets/js/site.js` — scroll reveal only
-- `_partials.html` — reference markup for shared header/footer (not shipped)
-
-## Local preview
-
-```
-python -m http.server 8000
+```bash
+npm install
+npm run dev        # http://localhost:5190
+npm run build      # typecheck + production build to dist/
+npm run preview    # http://localhost:5191
+npm run lint
+npm run check:content   # no client names or placeholders in source or dist/
 ```
 
-Then open http://localhost:8000.
+Section checks: `npm run check:home|sidebar|work-sheet|services|about|contact|chaos|career`
+(they drive a running dev or preview server with Playwright; set `BASE=http://localhost:5190`).
 
 ## A note on the case studies
 
 Every case study describes the owner's own shipped tooling, scrubbed of client and vendor
-identifiers before publication. Figures are real, sourced from test suites, commit history, and
-run logs — never estimated. Diagrams are hand-authored SVGs, not screenshots of client data. No
-client data, client name, or vendor name appears anywhere in this repository.
+identifiers before publication. No client data, client name, or vendor name appears anywhere in this
+repository. `npm run check:content` enforces it.

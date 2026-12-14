@@ -1,23 +1,14 @@
-# OS
-Thumbs.db
-Desktop.ini
-.DS_Store
+node_modules
+dist
+*.local
+.env
+.env.*
+!.env.example
+scripts/out/
 
-# Editors
-.vscode/
-.idea/
 
-# Claude Code tooling
-.claude/
+# TypeScript incremental build state
+*.tsbuildinfo
 
-# Build process scratch files
 .superpowers/
-.planning/
-
-# Working files, not deliverables
-/*.pdf
-/*.jpeg
-
-# Tooling
-node_modules/
-*.log
+.claude/worktrees/

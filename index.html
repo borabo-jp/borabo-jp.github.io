@@ -1,379 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>John Patrick Borabo — Automation &amp; Data Systems Specialist</title>
-<meta name="description" content="I build and operate internal tooling — desktop apps, AI-assisted automation, cloud services — for a data-driven operation running dozens of accounts, plus 8+ years in reporting and BI before that.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
-<script>(function(h){h.className+=" js";setTimeout(function(){if(!h.hasAttribute("data-reveal-ready")){h.className=h.className.replace(/\s*\bjs\b/,"");}},2000);})(document.documentElement);</script>
-<script>(function(){try{var t=localStorage.getItem("theme");if(t){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- data-static-meta: for crawlers that do not run JS. main.tsx removes them on boot so each route owns one title + description.
+         Keep this head in step with content/site.ts and the Home entry in src/app/routes.ts. -->
+    <title data-static-meta>Your Name | Your Headline Here</title>
+    <meta data-static-meta name="description" content="PLACEHOLDER - tell me what to put here: the one-sentence description of you and what you do (under 160 characters)." />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The phone bar's mark is the mobile LCP; dark is the default theme, so its mark loads first. -->
+    <link rel="preload" href="/images/brand/mark-light-96.webp" as="image" fetchpriority="high" />
+    <meta name="theme-color" content="#0A0A0A" />
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="site-header__name" href="index.html">John Patrick Borabo</a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html#work">Work</a></li>
-        <li><a href="index.html#capabilities">Capabilities</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-      <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
-      <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-    </button>
-  </div>
-</header>
+    <meta property="og:type" content="website" />
+    <!-- Link previews: absolute URLs on your domain. Re-render og-image.png with scripts/make-og-image.mjs. -->
+    <meta property="og:site_name" content="Your Name - Your Brand" />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:title" content="Your Name | Your Headline Here" />
+    <meta property="og:description" content="PLACEHOLDER - tell me what to put here: the one-sentence description of you and what you do (under 160 characters)." />
+    <meta property="og:image" content="https://example.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Your Name, Your Role" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://example.com/og-image.png" />
 
-<main id="main">
-
-<section class="section hero">
-  <div class="wrap hero__wrap">
-    <div class="hero__copy">
-      <p class="kicker">Automation &amp; Data Systems Specialist</p>
-      <h1 class="h1">I build the internal tooling that a data-driven operation runs its weekly cycle on</h1>
-      <p class="lede">Sole engineer for an internal tooling stack — desktop apps, scheduled
-        automation, AI-assisted development with Claude, and BI dashboards and reporting pipelines
-        built on BigQuery, Power BI, SQL Server, and MS Access. Eight years in data and reporting
-        before that. Based in the Philippines (UTC+8), with working hours that overlap US mornings.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="#work">See the work</a>
-        <a class="btn btn--ghost" href="#contact">Get in touch</a>
-      </div>
-    </div>
-
-    <div class="hero__demo">
-      <div class="hero-panel">
-        <svg class="transform-diagram" viewBox="0 0 640 200" role="img" aria-label="Diagram: scattered, error-prone spreadsheet work converges into an automation system and comes out the other side as clean, uniform, checked output.">
-          <defs>
-            <marker id="heroArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path class="arrow-head" d="M0,0 L10,5 L0,10 z"></path>
-            </marker>
-          </defs>
-
-          <path class="flow-line" pathLength="1" style="--d:.30s" d="M94,33 L158,100"></path>
-          <path class="flow-line" pathLength="1" style="--d:.36s" d="M122,71 L158,100"></path>
-          <path class="flow-line" pathLength="1" style="--d:.42s" d="M92,109 L158,100"></path>
-          <path class="flow-line" pathLength="1" style="--d:.48s" d="M116,147 L158,100"></path>
-          <path class="flow-line" pathLength="1" style="--d:.6s" marker-end="url(#heroArrow)" d="M160,100 L246,100"></path>
-          <path class="flow-line" pathLength="1" style="--d:.9s" marker-end="url(#heroArrow)" d="M380,100 L466,53"></path>
-          <path class="flow-line" pathLength="1" style="--d:.95s" marker-end="url(#heroArrow)" d="M380,100 L466,100"></path>
-          <path class="flow-line" pathLength="1" style="--d:1s" marker-end="url(#heroArrow)" d="M380,100 L466,147"></path>
-
-          <g class="chaos-el" style="--rot:-6deg; --d:0s">
-            <rect x="14" y="20" width="80" height="26" rx="3"></rect>
-            <text x="54" y="37" text-anchor="middle">Row 1183</text>
-          </g>
-          <g class="chaos-el warn" style="--rot:5deg; --d:.08s">
-            <rect x="66" y="58" width="56" height="26" rx="3"></rect>
-            <text x="94" y="75" text-anchor="middle">#REF!</text>
-          </g>
-          <g class="chaos-el" style="--rot:-3deg; --d:.16s">
-            <rect x="6" y="96" width="86" height="26" rx="3"></rect>
-            <text x="49" y="113" text-anchor="middle">Sheet7_v3</text>
-          </g>
-          <g class="chaos-el warn" style="--rot:7deg; --d:.24s">
-            <rect x="60" y="134" width="56" height="26" rx="3"></rect>
-            <text x="88" y="151" text-anchor="middle">#REF!</text>
-          </g>
-
-          <g class="system-box" style="--d:.65s">
-            <rect x="250" y="70" width="130" height="60" rx="6"></rect>
-            <text class="stage-label" x="315" y="96" text-anchor="middle">Automation</text>
-            <text x="315" y="112" text-anchor="middle">rules + tests</text>
-          </g>
-
-          <g class="order-el" style="--d:1.05s">
-            <rect x="470" y="40" width="150" height="26" rx="3"></rect>
-            <path class="check" d="M482,52 L488,58 L500,44"></path>
-            <text x="512" y="57" text-anchor="start">validated</text>
-          </g>
-          <g class="order-el" style="--d:1.15s">
-            <rect x="470" y="87" width="150" height="26" rx="3"></rect>
-            <path class="check" d="M482,99 L488,105 L500,91"></path>
-            <text x="512" y="104" text-anchor="start">on schedule</text>
-          </g>
-          <g class="order-el" style="--d:1.25s">
-            <rect x="470" y="134" width="150" height="26" rx="3"></rect>
-            <path class="check" d="M482,146 L488,152 L500,138"></path>
-            <text x="512" y="151" text-anchor="start">delivered</text>
-          </g>
-        </svg>
-        <p class="hero-panel__readout">Turns manual, error-prone spreadsheet work into consistent, scheduled systems.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tint">
-  <div class="wrap wrap--narrow">
-    <ul class="proof">
-      <li>
-        <span class="proof__num">8+</span>
-        <span class="proof__label">years in data &amp; reporting</span>
-      </li>
-      <li>
-        <span class="proof__num">801</span>
-        <span class="proof__label">automated tests across five shipped tools</span>
-      </li>
-      <li>
-        <span class="proof__num">50+</span>
-        <span class="proof__label">manual workflows automated with VBA, Python &amp; Apps Script</span>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="section reveal" id="work">
-  <div class="wrap">
-    <h2 class="h2">Automation tooling, shipped and in daily use</h2>
-    <ul class="case-list">
-
-      <li>
-        <a class="case-row" href="work/campaign-launcher.html">
-          <div class="case-row__media">
-            <img src="assets/img/campaign-launcher-arch.svg" alt="Architecture diagram: input grids feed a validation stage, then a generation engine that expands each product into five parallel campaign types before converging into a single bulk export.">
-          </div>
-          <div class="case-row__body">
-            <p class="case-row__meta">Amazon Ads · Desktop App</p>
-            <h3 class="case-row__title"><span class="case-row__title-text">Replacing a 211,000-line Excel macro with a tested campaign generator</span><svg class="case-row__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M12 4H5M12 4V11"></path></svg></h3>
-            <p>A Windows desktop app that turns a spreadsheet of products and keywords into
-              upload-ready Amazon Sponsored Products bulk files — a tested reimplementation of a
-              legacy VBA workbook.</p>
-            <ul class="tags">
-              <li class="tag">Electron</li>
-              <li class="tag">React</li>
-              <li class="tag">TypeScript</li>
-              <li class="tag">Vite</li>
-            </ul>
-          </div>
-        </a>
-      </li>
-
-      <li>
-        <a class="case-row" href="work/bid-optimisation-autorun.html">
-          <div class="case-row__media">
-            <img src="assets/img/bid-optimisation-arch.svg" alt="Architecture diagram: a prep stage scans a shared-drive tree of client account folders and writes a standardised weekly prep file, which feeds a bid engine stage.">
-          </div>
-          <div class="case-row__body">
-            <p class="case-row__meta">Amazon Ads · Automation</p>
-            <h3 class="case-row__title"><span class="case-row__title-text">Automating a 38-workbook weekly bid cycle without a single bad upload</span><svg class="case-row__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M12 4H5M12 4V11"></path></svg></h3>
-            <p>Scheduled VBA and PowerShell automation that runs the weekly Sponsored Products
-              and Sponsored Display bid-optimisation cycle across a fleet of client workbooks.</p>
-            <ul class="tags">
-              <li class="tag">VBA</li>
-              <li class="tag">PowerShell</li>
-              <li class="tag">Task Scheduler</li>
-              <li class="tag">Excel COM</li>
-            </ul>
-          </div>
-        </a>
-      </li>
-
-      <li>
-        <a class="case-row" href="work/campaign-pausing-tool.html">
-          <div class="case-row__media">
-            <img src="assets/img/campaign-pausing-tool-arch.svg" alt="Architecture diagram: a shared-drive scan picks the newest file per account variant, which feeds two rule sets running in parallel.">
-          </div>
-          <div class="case-row__body">
-            <p class="case-row__meta">Amazon Ads · Desktop App</p>
-            <h3 class="case-row__title"><span class="case-row__title-text">Automating a weekly pause pass across 38 client accounts without ever touching the source file</span><svg class="case-row__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M12 4H5M12 4V11"></path></svg></h3>
-            <p>A Windows desktop app that applies two precise rule sets to every account's prep
-              workbook and writes upload-ready pause files, without mutating the source it reads
-              from.</p>
-            <ul class="tags">
-              <li class="tag">Electron</li>
-              <li class="tag">React</li>
-              <li class="tag">TypeScript</li>
-              <li class="tag">ExcelJS</li>
-            </ul>
-          </div>
-        </a>
-      </li>
-
-      <li>
-        <a class="case-row" href="work/search-term-audit.html">
-          <div class="case-row__media">
-            <img src="assets/img/search-term-audit-arch.svg" alt="Architecture diagram: bulk export files feed a central-directory zip read that decompresses only the sheets it needs, instead of scanning forward for each entry.">
-          </div>
-          <div class="case-row__body">
-            <p class="case-row__meta">Amazon Ads · Desktop App</p>
-            <h3 class="case-row__title"><span class="case-row__title-text">Finding where an advertiser bids against themselves — and fixing a zip reader that could hang forever doing it</span><svg class="case-row__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M12 4H5M12 4V11"></path></svg></h3>
-            <p>A desktop tool that detects Sponsored Products keyword cannibalisation, built
-              around a hand-written zip reader that sidesteps a silent infinite-hang defect in
-              standard xlsx readers.</p>
-            <ul class="tags">
-              <li class="tag">Electron</li>
-              <li class="tag">React</li>
-              <li class="tag">TypeScript</li>
-              <li class="tag">ExcelJS</li>
-            </ul>
-          </div>
-        </a>
-      </li>
-
-      <li>
-        <a class="case-row" href="work/catalog-alerting.html">
-          <div class="case-row__media">
-            <img src="assets/img/catalog-alerting-arch.svg" alt="Architecture diagram: a Cloud Scheduler cron trigger calls a Cloud Run endpoint, which compares today's BigQuery catalog snapshot against a rolling history table and feeds five isolated diff rules.">
-          </div>
-          <div class="case-row__body">
-            <p class="case-row__meta">Amazon Ads · Cloud Pipeline</p>
-            <h3 class="case-row__title"><span class="case-row__title-text">Catching catalog problems automatically instead of stumbling into them</span><svg class="case-row__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M12 4H5M12 4V11"></path></svg></h3>
-            <p>A scheduled Cloud Run and BigQuery service that diffs today's catalog state
-              against a rolling history and emails a grouped digest of what actually changed —
-              piloted on a single seller account.</p>
-            <ul class="tags">
-              <li class="tag">Python</li>
-              <li class="tag">BigQuery</li>
-              <li class="tag">Cloud Run</li>
-              <li class="tag">Cloud Scheduler</li>
-            </ul>
-          </div>
-        </a>
-      </li>
-
-    </ul>
-  </div>
-</section>
-
-<section class="section section--tint reveal" id="capabilities">
-  <div class="wrap">
-    <h2 class="h2">Beyond the case studies above</h2>
-    <div class="capabilities-grid">
-      <div>
-        <h3 class="capabilities-subhead">What I do</h3>
-        <ul class="svc-list">
-          <li class="svc">
-            <h3>Report &amp; pipeline automation</h3>
-            <p>Recurring spreadsheet and reporting work replaced with scheduled, tested pipelines
-              that run without someone remembering to click a button.</p>
-          </li>
-          <li class="svc">
-            <h3>Data warehousing</h3>
-            <p>BigQuery warehouses that give scattered source data a single, queryable home instead
-              of a folder of exports.</p>
-          </li>
-          <li class="svc">
-            <h3>Dashboards &amp; BI</h3>
-            <p>Looker Studio and spreadsheet-based dashboards built on top of a warehouse, not a
-              weekly copy-paste.</p>
-          </li>
-          <li class="svc">
-            <h3>Excel &amp; Google Sheets tooling</h3>
-            <p>VBA and Apps Script templates and reporting systems that turn a recurring manual
-              assembly job into a button — built on the same skillset behind the VBA and macro
-              engineering in the case studies above, applied to reporting and spreadsheet workflows
-              directly.</p>
-          </li>
-          <li class="svc">
-            <h3>Data cleanup &amp; reconciliation</h3>
-            <p>Messy, inconsistent, or duplicated source data reconciled into something a report or
-              pipeline can trust.</p>
-          </li>
-          <li class="svc">
-            <h3>Internal tools &amp; Amazon Ads tooling</h3>
-            <p>Purpose-built desktop apps and cloud services for workflows spreadsheets and
-              off-the-shelf software don't cover.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="capabilities-subhead">What I build with</h3>
-
-        <div class="stack-group">
-          <h3>Warehousing &amp; query</h3>
-          <ul class="tags">
-            <li class="tag">BigQuery</li>
-            <li class="tag">Microsoft SQL Server</li>
-            <li class="tag">SQL</li>
-            <li class="tag">Google Cloud</li>
-          </ul>
-        </div>
-
-        <div class="stack-group">
-          <h3>Automation</h3>
-          <ul class="tags">
-            <li class="tag">Claude / AI coding agents</li>
-            <li class="tag">Python</li>
-            <li class="tag">VBA</li>
-            <li class="tag">PowerShell</li>
-            <li class="tag">Task Scheduler</li>
-            <li class="tag">Cloud Run</li>
-            <li class="tag">Cloud Scheduler</li>
-          </ul>
-        </div>
-
-        <div class="stack-group">
-          <h3>Desktop apps</h3>
-          <ul class="tags">
-            <li class="tag">Electron</li>
-            <li class="tag">React</li>
-            <li class="tag">TypeScript</li>
-          </ul>
-        </div>
-
-        <div class="stack-group">
-          <h3>Reporting &amp; BI</h3>
-          <ul class="tags">
-            <li class="tag">Power BI</li>
-            <li class="tag">Looker Studio</li>
-            <li class="tag">MS Access</li>
-            <li class="tag">Excel</li>
-            <li class="tag">Google Sheets</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section reveal" id="contact">
-  <div class="wrap wrap--narrow">
-    <h2 class="h2">About</h2>
-    <div class="about-grid">
-      <img class="portrait" src="assets/img/portrait.jpg" alt="Portrait of John Patrick Borabo" width="288" height="288">
-      <div class="about-grid__body">
-        <p>Eight years in data and reporting, mostly inside BPO operations, before moving into
-          building the systems that generate the reports rather than producing them by hand —
-          the same shift that runs through every project on this site.</p>
-        <p>I now run automation and data systems for a digital agency as a one-person function:
-          building and operating desktop apps, scheduled automation, BI dashboards and reporting
-          pipelines (BigQuery, Power BI, SQL Server, MS Access), and AI-assisted development with
-          Claude — turning recurring manual work into tested, scheduled systems.</p>
-        <p><a class="btn btn--ghost" href="assets/Borabo-CV.pdf">Download CV</a></p>
-      </div>
-    </div>
-
-    <div class="closing-contact">
-      <h2 class="h2">Get in touch</h2>
-      <p class="lede">Open to automation, data systems, and AI-assisted tooling work —
-        spreadsheet-scale or systems-scale.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="mailto:Jaypeeborabo81@gmail.com">Email me</a>
-        <a class="btn btn--ghost" href="https://www.upwork.com/freelancers/~01d745440854205fed" rel="noopener">Upwork profile</a>
-        <a class="btn btn--ghost" href="https://www.onlinejobs.ph/jobseekers/info/1122576" rel="noopener">OnlineJobs.ph profile</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p>John Patrick Borabo — Automation &amp; Data Systems Specialist. Antipolo City, Philippines (UTC+8).</p>
-    <p><a href="mailto:Jaypeeborabo81@gmail.com">Jaypeeborabo81@gmail.com</a></p>
-  </div>
-</footer>
-<script src="assets/js/site.js"></script>
-</body>
+    <!-- Dark by default; a saved light pick is applied before first paint, so it never flashes dark first.
+         Mirrors src/lib/theme.ts. The deploy CSP allows this script by hash: after any edit run npm run csp:check. -->
+    <script>
+      try {
+        if (localStorage.getItem('pv2-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F0F8FF')
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
