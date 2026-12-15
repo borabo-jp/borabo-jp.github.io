@@ -58,7 +58,14 @@ export function createCellField(canvas: HTMLCanvasElement, initialColors: FlowCo
       followX += (pointer.x - followX) * 0.04
       followY += (pointer.y - followY) * 0.04
     }
-    const base = (dark ? 0.42 : 0.28) * settings.strength + 0.04 * order
+    const wash = context.createLinearGradient(0, 0, w, h)
+    const [ar, ag, ab] = accent
+    wash.addColorStop(0, `rgba(${ar},${ag},${ab},${dark ? 0.12 : 0.2})`)
+    wash.addColorStop(0.5, `rgba(120,80,200,${dark ? 0.1 : 0.16})`)
+    wash.addColorStop(1, `rgba(30,170,190,${dark ? 0.12 : 0.2})`)
+    context.fillStyle = wash
+    context.fillRect(0, 0, w, h)
+    const base = (dark ? 0.42 : 0.62) * settings.strength + 0.04 * order
     blobs.forEach((b, i) => {
       const bandX = w * (0.2 + 0.15 * i)
       const bandY = h * (0.2 + 0.15 * i)
@@ -81,7 +88,7 @@ export function createCellField(canvas: HTMLCanvasElement, initialColors: FlowCo
     const cx = centerX || w / 2
     const v = context.createRadialGradient(cx, h / 2, 0, cx, h / 2, size * 0.5)
     const bg = dark ? '10,10,10' : '250,250,250'
-    v.addColorStop(0, `rgba(${bg},${dark ? 0.4 : 0.5})`)
+    v.addColorStop(0, `rgba(${bg},${dark ? 0.4 : 0.18})`)
     v.addColorStop(1, `rgba(${bg},0)`)
     context.fillStyle = v
     context.fillRect(0, 0, w, h)

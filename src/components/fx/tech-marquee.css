@@ -32,44 +32,35 @@
   display: flex;
   align-items: center;
   flex: none;
-  gap: 10px;
-  padding: 10px 18px;
+  gap: 12px;
+  padding: 12px 22px 12px 16px;
   border: 1px solid var(--line-strong);
-  border-radius: 99px;
-  color: var(--ink-3);
-  font-size: 0.95rem;
+  border-radius: 16px;
+  background: var(--surface, rgb(255 255 255 / 0.04));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px -14px rgb(0 0 0 / 0.5);
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  font-weight: 500;
   white-space: nowrap;
-  filter: grayscale(1);
-  opacity: 0.8;
-  transition: color 200ms var(--ease-out), filter 200ms var(--ease-out), opacity 200ms var(--ease-out),
-    transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+  transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
 }
 .tm__item:hover {
-  color: var(--brand, var(--ink));
-  border-color: var(--brand, var(--line-strong));
-  filter: none;
-  opacity: 1;
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.03);
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px -14px rgb(45 120 194 / 0.55);
 }
-.tm__item span:last-child {
-  color: var(--ink-2);
+.tm__logo {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: currentColor;
 }
-.tm__mark {
-  display: grid;
-  place-items: center;
-  min-width: 26px;
-  height: 26px;
-  padding: 0 4px;
-  border-radius: 7px;
-  background: var(--ink-3);
-  color: #0a0a0a;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  transition: background 200ms var(--ease-out);
+.tm__logo:not(.tm__logo--ink) {
+  fill: currentColor;
 }
-.tm__item:hover .tm__mark {
-  background: var(--brand, var(--ink-3));
+.tm__logo--ink {
+  color: var(--ink);
+  fill: currentColor;
 }
 @keyframes tm-scroll {
   to {
