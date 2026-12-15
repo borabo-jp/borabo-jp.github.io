@@ -5,7 +5,7 @@ import './background.css'
 /** Where the content column sits, so the lines converge (and calm down) behind it. */
 export type ContentLayout = 'sidebar-expanded' | 'sidebar-collapsed' | 'full-width'
 
-/** Cells settle from scattered to a grid as the page scrolls; the cursor pushes them. Medium strength, calm speed, no mouse reaction, calmer behind the text. */
+/** The sheet settles from messy to ordered as the page scrolls; the cursor selects cells and drags the light; calmer behind the text. */
 const SETTINGS: FlowSettings = { strength: 0.8, speed: 1, calm: true }
 const CENTER_EASE = 0.08 // per frame: the calm zone glides with the content instead of jumping
 const BACKGROUND_DELAY_MS = 1200 // after load, for a visitor who has not touched anything yet
@@ -27,7 +27,7 @@ function contentCenter(layout: ContentLayout, viewportWidth: number): number {
 }
 
 /**
- * Fixed, full-viewport three.js background behind every page. three.js loads in its own chunk
+ * Fixed, full-viewport canvas background behind every page (a living spreadsheet over a soft aurora). It loads in its own chunk
  * after the first input (or a quiet spell), so it never competes with boot; the canvas fades in
  * on its first frame. Reduced motion gets one still frame and no loop.
  */
@@ -63,8 +63,12 @@ export function SignalFlowBackground({ layout }: { layout: ContentLayout }) {
       flow.render(now / 1000)
     }
 
+    let lastDraw = 0
     const loop = (now: number) => {
-      draw(now)
+      if (now - lastDraw >= 30) {
+        lastDraw = now // ~33 fps is plenty for a slow background and halves the cost
+        draw(now)
+      }
       frame = requestAnimationFrame(loop)
     }
 

@@ -16,7 +16,7 @@ const check = (ok, message) => {
   if (!ok) failures.push(message)
 }
 
-const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const browser = await chromium.launch()
 
 /** Mean brightness difference between two viewport shots of the background only (content hidden). */
 async function bgFrames(page) {
@@ -43,7 +43,7 @@ for (const c of [
   await page.goto(`${BASE}/`)
   await page.waitForTimeout(1500)
   // three.js waits for the first input or scroll (or 6s after load), so it stays out of the boot window.
-  check(!scripts.some((u) => /cell-field/.test(u)), `${c.name}: three.js not loaded before any input`)
+  check(!scripts.some((u) => /cell-field/.test(u)), `${c.name}: background not loaded before any input`)
   if (c.collapse) await page.click('.sb-toggle')
   else if (c.mobile) await page.evaluate(() => window.scrollBy(0, 1))
   else await page.mouse.move(700, 400)
@@ -60,7 +60,7 @@ for (const c of [
     }
   })
   check(state.ready && state.fixed && state.behind && state.noPointer, `${c.name}: canvas ready, fixed, behind content, ignores the pointer`)
-  check(scripts.some((u) => /cell-field/.test(u)), `${c.name}: three.js loaded as its own lazy chunk`)
+  check(scripts.some((u) => /cell-field/.test(u)), `${c.name}: background loaded as its own lazy chunk`)
   await page.screenshot({ path: shotPath(c.name) })
 
   const { a, b } = await bgFrames(page)
