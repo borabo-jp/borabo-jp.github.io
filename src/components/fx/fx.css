@@ -1,8 +1,17 @@
 .cfx-dot,
 .cfx-ring {
   position: fixed;
+  inset: auto;
   top: 0;
   left: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
   z-index: 9999;
   pointer-events: none;
   opacity: 0;

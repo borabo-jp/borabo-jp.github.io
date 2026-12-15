@@ -46,6 +46,22 @@ export function CursorFx() {
       r.style.transform = `translate3d(${rx}px, ${ry}px, 0)`
       raf = requestAnimationFrame(tick)
     }
+    // A modal <dialog> lives in the browser's top layer, above any z-index. Show the cursor as manual
+    // popovers (also top layer) and raise them again whenever a dialog opens, so it stays visible on top.
+    const layers = [r, d]
+    const raise = () => {
+      for (const el of layers) {
+        try {
+          el.hidePopover()
+          el.showPopover()
+        } catch {
+          /* popover API unavailable: the z-index fallback applies */
+        }
+      }
+    }
+    raise()
+    const watch = new MutationObserver(raise)
+    watch.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] })
     window.addEventListener('pointermove', move, { passive: true })
     window.addEventListener('pointerdown', down)
     window.addEventListener('pointerup', up)
@@ -53,6 +69,7 @@ export function CursorFx() {
     raf = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(raf)
+      watch.disconnect()
       document.documentElement.classList.remove('has-cursor-fx')
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerdown', down)
@@ -63,10 +80,10 @@ export function CursorFx() {
 
   return (
     <>
-      <div ref={ring} className="cfx-ring" aria-hidden>
+      <div ref={ring} className="cfx-ring" popover="manual" aria-hidden>
         <span className="cfx-label">View</span>
       </div>
-      <div ref={dot} className="cfx-dot" aria-hidden />
+      <div ref={dot} className="cfx-dot" popover="manual" aria-hidden />
     </>
   )
 }

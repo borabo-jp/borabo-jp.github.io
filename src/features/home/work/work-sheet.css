@@ -254,6 +254,10 @@ a:hover .sh__name svg {
 .sh__shot--lead {
   aspect-ratio: 16 / 10;
 }
+/* Never cut the left edge of an app screen. */
+.sh__shot--lead img {
+  object-position: left top;
+}
 .sh__live {
   justify-self: start;
 }
