@@ -15,32 +15,68 @@
   display: block;
   border-radius: 50%;
 }
+.cfx-dot,
+.cfx-ring {
+  mix-blend-mode: difference;
+}
 .cfx-dot::after {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  background: var(--accent);
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: #fff;
+  transition: transform 160ms var(--ease-out, ease-out);
+}
+.cfx-dot.is-hidden::after {
+  transform: scale(0);
 }
 .cfx-ring::after {
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  border: 1.5px solid var(--accent);
-  opacity: 0.55;
-  transition: transform 220ms var(--ease-spring, ease), opacity 200ms, background-color 200ms;
+  border: 2px solid #fff;
+  transition: transform 200ms var(--ease-spring, ease), background-color 160ms, border-color 160ms;
 }
 .cfx-ring.is-hot::after {
-  transform: scale(1.7);
-  opacity: 0.9;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  transform: scale(1.5);
+  background: rgb(255 255 255 / 0.18);
 }
 .cfx-ring.is-down::after {
-  transform: scale(0.7);
+  transform: scale(0.8);
+}
+/* Work tiles: a solid disc with a label, readable over any screenshot (no blending) */
+.cfx-ring.is-tile {
+  mix-blend-mode: normal;
+}
+.cfx-ring.is-tile::after {
+  transform: scale(2.2);
+  background: var(--accent);
+  border-color: #fff;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.4);
+}
+.cfx-ring.is-tile.is-down::after {
+  transform: scale(1.9);
+}
+.cfx-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  z-index: 1;
+  color: #fff;
+  font: 700 12px/1 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: opacity 140ms, transform 200ms var(--ease-spring, ease);
+}
+.cfx-ring.is-tile .cfx-label {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
 }
 .has-cursor-fx,
 .has-cursor-fx a,
 .has-cursor-fx button {
-  cursor: none;
+  cursor: none !important;
 }
 .sfx-toggle {
   position: fixed;

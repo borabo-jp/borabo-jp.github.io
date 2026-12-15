@@ -8,7 +8,7 @@ export type ContentLayout = 'sidebar-expanded' | 'sidebar-collapsed' | 'full-wid
 /** Cells settle from scattered to a grid as the page scrolls; the cursor pushes them. Medium strength, calm speed, no mouse reaction, calmer behind the text. */
 const SETTINGS: FlowSettings = { strength: 0.8, speed: 1, calm: true }
 const CENTER_EASE = 0.08 // per frame: the calm zone glides with the content instead of jumping
-const BACKGROUND_DELAY_MS = 6000 // after load, for a visitor who has not touched anything yet
+const BACKGROUND_DELAY_MS = 1200 // after load, for a visitor who has not touched anything yet
 
 function readColors() {
   const css = getComputedStyle(document.documentElement)

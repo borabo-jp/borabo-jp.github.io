@@ -30,12 +30,18 @@ const vertexShader = /* glsl */ `
   uniform vec2 uView;
   varying float vGlow;
   varying float vFade;
+  varying float vBand;
   void main() {
     vec3 p = position;
     float mess = 1.0 - uOrder;
     vec2 drift = vec2(sin(uTime * 0.35 + aSeed.x * 6.28), cos(uTime * 0.3 + aSeed.y * 6.28));
     p.xy += (aSeed.xy - 0.5) * 7.0 * mess + drift * 0.55 * mess;
-    p.xy += drift * 0.02;
+    // ambient wave: keeps the ordered grid visibly alive at every scroll depth
+    p.y += sin(p.x * 0.7 + uTime * 0.9) * 0.16 + cos(p.y * 0.9 + uTime * 0.7) * 0.1;
+    p.x += sin(p.y * 0.5 - uTime * 0.6) * 0.09;
+    // a diagonal "sorting" sweep that lights the cells it passes
+    float ph = fract(p.x * 0.035 + p.y * 0.05 - uTime * 0.06);
+    vBand = pow(1.0 - abs(ph * 2.0 - 1.0), 5.0);
     // cursor push
     vec2 d = p.xy - uPointer;
     float r = length(d);
@@ -45,9 +51,9 @@ const vertexShader = /* glsl */ `
     // calm zone behind the content column
     vec2 uv = (p.xy / uView) * 0.5 + 0.5;
     float dist = length((uv - uCenter) * vec2(1.0, 1.25));
-    vFade = mix(0.35, 1.0, smoothstep(0.12, 0.55, dist)) * (0.45 + 0.55 * aSeed.z);
+    vFade = mix(0.22, 1.0, smoothstep(0.12, 0.55, dist)) * (0.45 + 0.55 * aSeed.z);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-    gl_PointSize = uSize * (1.0 + push * 1.8);
+    gl_PointSize = uSize * (1.0 + push * 1.8 + vBand * 0.5);
   }
 `
 const fragmentShader = /* glsl */ `
@@ -56,9 +62,10 @@ const fragmentShader = /* glsl */ `
   uniform float uStrength;
   varying float vGlow;
   varying float vFade;
+  varying float vBand;
   void main() {
     vec3 col = mix(uAccent, uDeep, vGlow * 0.6);
-    gl_FragColor = vec4(col, (0.42 + 0.58 * vGlow) * vFade * uStrength);
+    gl_FragColor = vec4(col, min(1.0, 0.55 + 0.45 * vGlow + 0.5 * vBand) * vFade * uStrength);
   }
 `
 
@@ -116,7 +123,7 @@ export function createCellField(canvas: HTMLCanvasElement, colors: FlowColors, s
       camera.bottom = -halfHeight
       camera.updateProjectionMatrix()
       uniforms.uView.value.set(halfWidth, halfHeight)
-      uniforms.uSize.value = Math.max(2.5, Math.min(5, w / 330)) * dpr
+      uniforms.uSize.value = Math.max(3, Math.min(6, w / 300)) * dpr
     },
     setCenter(xPx: number) {
       uniforms.uCenter.value.set(xPx / width, 0.5)

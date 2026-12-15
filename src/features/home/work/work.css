@@ -29,7 +29,7 @@
 .wk-title {
   margin: 0;
   font-size: clamp(1.7rem, 4.4cqi, 4.2rem);
-  font-weight: 100;
+  font-weight: 200;
   line-height: 0.92;
   letter-spacing: -0.05em;
   text-transform: uppercase;
@@ -101,8 +101,12 @@
   color: inherit;
   text-decoration: none;
   transition:
-    transform var(--dur-slow) var(--ease-spring),
-    box-shadow var(--dur-slow) var(--ease-spring);
+    transform 220ms var(--ease-out, ease-out),
+    box-shadow 220ms var(--ease-out, ease-out);
+}
+.wb__tile:active {
+  transform: scale(0.985);
+  transition-duration: 90ms;
 }
 /* The edge draws over the picture (a pseudo on top), so it stays crisp on any capture. */
 .wb__tile::after {
@@ -142,11 +146,13 @@
   height: 100%;
   object-fit: cover;
   object-position: top left;
-  transition: transform var(--dur-slow) var(--ease-spring);
+  transform: scale(1.32);
+  transform-origin: 0 0;
+  transition: transform 420ms var(--ease-out, ease-out);
 }
 /* White captures on Onyx are softened so they do not glare. */
 :root[data-theme='dark'] .wb__media > img {
-  filter: brightness(0.86);
+  filter: brightness(0.95);
 }
 .wb__cap {
   display: flex;
@@ -175,7 +181,7 @@
     box-shadow: var(--shadow-float);
   }
   .wb__tile:hover .wb__media > img {
-    transform: scale(1.04);
+    transform: scale(1.4);
   }
 }
 @container (max-width: 700px) {
@@ -324,4 +330,11 @@
   text-shadow: 0 1px 0 var(--paper-light);
   font-size: 4.2cqw;
   line-height: 1.5;
+}
+
+/* Narrow tiles are tall and thin: show the whole capture instead of a zoomed corner. */
+@media (max-width: 699px) {
+  .wb__media > img {
+    transform: none;
+  }
 }

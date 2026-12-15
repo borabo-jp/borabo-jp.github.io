@@ -23,8 +23,12 @@ export function CursorFx() {
         ry = y
         d.style.opacity = r.style.opacity = '1'
       }
-      const hot = (e.target as Element | null)?.closest('a, button, [role="button"], summary, .wb__tile')
-      r.classList.toggle('is-hot', !!hot)
+      const el = e.target as Element | null
+      const tile = el?.closest('.wb__tile')
+      const hot = tile ?? el?.closest('a, button, [role="button"], summary')
+      r.classList.toggle('is-hot', !!hot && !tile)
+      r.classList.toggle('is-tile', !!tile)
+      d.classList.toggle('is-hidden', !!tile)
     }
     const down = () => r.classList.add('is-down')
     const up = () => r.classList.remove('is-down')
@@ -32,9 +36,12 @@ export function CursorFx() {
       d.style.opacity = r.style.opacity = '0'
       shown = false
     }
-    const tick = () => {
-      rx += (x - rx) * 0.18
-      ry += (y - ry) * 0.18
+    let last = performance.now()
+    const tick = (now: number) => {
+      const k = 1 - Math.pow(0.0005, Math.min(0.05, (now - last) / 1000)) // frame-rate independent follow
+      last = now
+      rx += (x - rx) * k
+      ry += (y - ry) * k
       d.style.transform = `translate3d(${x}px, ${y}px, 0)`
       r.style.transform = `translate3d(${rx}px, ${ry}px, 0)`
       raf = requestAnimationFrame(tick)
@@ -56,7 +63,9 @@ export function CursorFx() {
 
   return (
     <>
-      <div ref={ring} className="cfx-ring" aria-hidden />
+      <div ref={ring} className="cfx-ring" aria-hidden>
+        <span className="cfx-label">View</span>
+      </div>
       <div ref={dot} className="cfx-dot" aria-hidden />
     </>
   )
