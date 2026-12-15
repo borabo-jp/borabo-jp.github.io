@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { ArrowRight, ArrowUpRight, X } from '@phosphor-icons/react'
 import { HeadMeta } from '@/app/PageMeta'
 import { chapterPath, workChapters } from '@/content/home'
-import type { WorkChapter, WorkItem } from '@/content/schema'
+import type { Image, WorkChapter, WorkItem } from '@/content/schema'
 import { gsap, MOTION_CONDITIONS, spring } from '@/lib/motion/gsap'
 import { chapterJsonLd, chapterTitle } from '@/lib/seo'
 import { useSheet } from './use-sheet'
@@ -210,6 +210,9 @@ function Groups({ items }: { items: WorkItem[] }) {
 /** One build with a gallery (the featured project). */
 function Single({ chapter }: { chapter: WorkChapter }) {
   const { lead, gallery = [], link, story, stack } = chapter
+  const [zoom, setZoom] = useState<number | null>(null)
+  const pics = [...(lead ? [lead] : []), ...gallery]
+  const offset = lead ? 1 : 0
   return (
     <div className="sh__single">
       {story ? (
@@ -234,9 +237,9 @@ function Single({ chapter }: { chapter: WorkChapter }) {
         </div>
       ) : null}
       {lead ? (
-        <a className="sh__shot sh__shot--lead" href={link?.href ?? lead.src} target="_blank" rel="noopener" data-reveal>
+        <button type="button" className="sh__shot sh__shot--lead" onClick={() => setZoom(0)} aria-label={`Enlarge: ${lead.alt}`} data-reveal>
           <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} decoding="async" />
-        </a>
+        </button>
       ) : null}
       {link ? (
         <a className="btn-line sh__live" href={link.href} target="_blank" rel="noopener" data-reveal>
@@ -245,15 +248,62 @@ function Single({ chapter }: { chapter: WorkChapter }) {
         </a>
       ) : null}
       <ul className="sh__gallery">
-        {gallery.map((img) => (
+        {gallery.map((img, i) => (
           <li key={img.src} data-reveal>
-            <a className="sh__shot" href={img.src} target="_blank" rel="noopener">
+            <button type="button" className="sh__shot" onClick={() => setZoom(i + offset)} aria-label={`Enlarge: ${img.alt}`}>
               <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
-            </a>
+            </button>
           </li>
         ))}
       </ul>
+      <Lightbox pics={pics} index={zoom} onIndex={setZoom} />
     </div>
+  )
+}
+
+/** A picture preview inside the page: no new tab. Escape or a click outside closes it; arrows page through. */
+function Lightbox({ pics, index, onIndex }: { pics: Image[]; index: number | null; onIndex: (i: number | null) => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (index !== null && !d.open) d.showModal()
+    if (index === null && d.open) d.close()
+  }, [index])
+  const pic = index === null ? null : pics[index]
+  const step = (n: number) => onIndex(index === null ? null : (index + n + pics.length) % pics.length)
+  return (
+    <dialog
+      ref={ref}
+      className="lb"
+      aria-label="Picture preview"
+      onClose={() => onIndex(null)}
+      onCancel={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation()
+        if (e.target === e.currentTarget) onIndex(null)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') step(1)
+        if (e.key === 'ArrowLeft') step(-1)
+      }}
+    >
+      {pic ? (
+        <figure className="lb__fig">
+          <img src={pic.src} alt={pic.alt} />
+          <figcaption>{pic.alt}</figcaption>
+        </figure>
+      ) : null}
+      <button type="button" className="lb__x" onClick={() => onIndex(null)} aria-label="Close preview">
+        <X size={20} weight="bold" aria-hidden />
+      </button>
+      {pics.length > 1 ? (
+        <>
+          <button type="button" className="lb__nav lb__nav--prev" onClick={() => step(-1)} aria-label="Previous picture">‹</button>
+          <button type="button" className="lb__nav lb__nav--next" onClick={() => step(1)} aria-label="Next picture">›</button>
+        </>
+      ) : null}
+    </dialog>
   )
 }
 

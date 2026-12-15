@@ -5,6 +5,7 @@ import { CareerSection } from './career/CareerSection'
 import { ChaosSection } from './chaos/ChaosSection'
 import { ServicesSection } from './services/ServicesSection'
 import { WorkSection } from './work/WorkSection'
+import { TechMarquee } from '@/components/fx/TechMarquee'
 import { ContactSection } from '@/features/contact/ContactPage'
 
 /**
@@ -17,6 +18,7 @@ export type HomeSection = { id: string; Component: ComponentType }
 export const homeSectionList: HomeSection[] = [
   { id: 'hero', Component: HeroSection },
   { id: 'chaos', Component: ChaosSection },
+  { id: 'tools', Component: TechMarquee },
   { id: 'work', Component: WorkSection },
   { id: 'career', Component: CareerSection },
   { id: 'services', Component: ServicesSection },

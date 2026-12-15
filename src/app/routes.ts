@@ -1,6 +1,5 @@
 import type { Icon } from '@phosphor-icons/react'
 import { Briefcase, ClockCounterClockwise, Envelope, FileText, House, ShieldCheck, Stack, User } from '@phosphor-icons/react'
-import { workCount } from '@/content/work'
 import { site } from '@/content/site'
 
 /**
@@ -71,7 +70,6 @@ export const pages: PageRoute[] = [
     description: 'Case studies: internal desktop apps, BigQuery pipelines, Apps Script dashboards and scheduled automation.',
     icon: Briefcase,
     group: 'menu',
-    badge: workCount,
     section: 'work',
   },
   {

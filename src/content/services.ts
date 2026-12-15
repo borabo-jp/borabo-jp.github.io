@@ -14,7 +14,7 @@ export const servicesSection = {
   titleBold: 'or stack a few.',
   explore: 'See an example',
   /** The case study each card opens, by service id. */
-  work: {"internal-tools": "campaign-launcher", "data-pipelines": "reporting-pipelines", "reporting": "kpi-dashboards", "automation": "bid-optimisation-autorun", "modernisation": "campaign-launcher", "enablement": "inventory-consolidation"} as Record<string, string>,
+  work: {"internal-tools": "campaign-launcher", "data-pipelines": "looker-dashboard-demo", "reporting": "kpi-dashboards", "automation": "bid-optimisation-autorun", "modernisation": "campaign-launcher", "enablement": "macro-report-automation"} as Record<string, string>,
 }
 
 export const services: Service[] = [

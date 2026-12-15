@@ -12,7 +12,7 @@ const check = (ok, message) => {
 }
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 check(existsSync(`${dist}404.html`) && readFileSync(`${dist}404.html`, 'utf8') === readFileSync(`${dist}index.html`, 'utf8'), 'dist/404.html equals index.html')
-check(existsSync(`${dist}contact/index.html`) && existsSync(`${dist}work/reporting-pipelines/index.html`), 'sitemap URLs have route folders (answer 200 on Pages)')
+check(existsSync(`${dist}contact/index.html`) && existsSync(`${dist}work/looker-dashboard-demo/index.html`), 'sitemap URLs have route folders (answer 200 on Pages)')
 
 const browser = await chromium.launch()
 try {

@@ -379,3 +379,76 @@ a:hover .sh__name svg {
   font-family: var(--font-mono);
   font-size: 11px;
 }
+
+/* Picture previews are buttons now, so reset the button chrome. */
+button.sh__shot {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+}
+button.sh__shot:hover img {
+  transform: scale(1.025);
+}
+
+/* The in-page picture preview. */
+.lb {
+  width: min(94vw, 1500px);
+  max-width: none;
+  max-height: 94vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: visible;
+}
+.lb::backdrop {
+  background: rgb(0 0 0 / 0.82);
+  backdrop-filter: blur(4px);
+}
+.lb__fig {
+  margin: 0;
+}
+.lb__fig img {
+  display: block;
+  width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff;
+}
+.lb__fig figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: rgb(255 255 255 / 0.75);
+}
+.lb__x,
+.lb__nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(20 20 20 / 0.85);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lb__x {
+  top: -8px;
+  right: -8px;
+}
+.lb__nav {
+  top: 40%;
+}
+.lb__nav--prev {
+  left: 8px;
+}
+.lb__nav--next {
+  right: 8px;
+}

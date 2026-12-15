@@ -38,6 +38,7 @@ export const employer = 'AMS Management'
 
 /** Up to five fit the sidebar header. `icon` picks the glyph in components/brand/SocialIcon.tsx. */
 export const socials: SocialLink[] = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/john-patrick-borabo-a7724227a/', external: true, icon: 'linkedin' },
   { label: 'GitHub', href: 'https://github.com/borabo-jp', external: true, icon: 'github' },
   { label: 'Upwork', href: 'https://www.upwork.com/freelancers/~01d745440854205fed', external: true, icon: 'upwork' },
   { label: 'OnlineJobs.ph', href: 'https://www.onlinejobs.ph/jobseekers/info/1122576', external: true, icon: 'onlinejobs' },

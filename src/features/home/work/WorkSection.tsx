@@ -45,7 +45,7 @@ export function WorkSection() {
                 <span className="wb__cap">
                   <b>{chapter.title}</b>
                   <span className="wk-count">
-                    {chapter.count} {chapter.unit}
+                    {chapter.line}
                   </span>
                 </span>
               </Link>
